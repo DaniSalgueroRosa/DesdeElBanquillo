@@ -1,0 +1,89 @@
+---
+// «Estado del equipo»: alineación del último partido, lesionados y sancionados, jugadores más utilizados y
+// posición en la clasificación jornada a jornada. Cada bloque se rellena solo con datos verificados;
+// mientras no los haya, muestra «pendiente de datos verificados» (nunca datos inventados).
+import type { FichaClub, Posicion } from '../../data/clubes/tipos';
+import { equipo, equiposDe } from '../../lib/datos';
+import { fechaLarga, numero, POSICION } from '../../data/clubes/utils';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { slug, nombre, ficha } = Astro.props;
+const e = equipo(slug);
+
+const once = ficha.ultimoOnce;
+const bajas = ficha.bajas;
+const usados = [...(ficha.plantilla ?? [])].filter((j) => (j.stats?.minutos ?? 0) > 0).sort((a, b) => b.stats!.minutos! - a.stats!.minutos!).slice(0, 5);
+const maxMin = usados[0]?.stats?.minutos ?? 1;
+const lineas: Posicion[] = ['DEL', 'MED', 'DEF', 'POR'];
+
+// Gráfico de posición por jornada: el puesto 1 arriba. Una serie, sin leyenda; el título la nombra.
+const nEquipos = equiposDe(e.competicion).length;
+const nJornadas = nEquipos * 2 - 2;
+const datos = [...(ficha.posiciones ?? [])].sort((a, b) => a.jornada - b.jornada);
+const W = 640, H = 260, ml = 38, mr = 18, mt = 16, mb = 32;
+const x = (j: number) => ml + ((j - 1) / (nJornadas - 1)) * (W - ml - mr);
+const y = (p: number) => mt + ((p - 1) / (nEquipos - 1)) * (H - mt - mb);
+const ticksY = [...new Set([1, 5, 10, 15, nEquipos].filter((t) => t <= nEquipos))];
+const ticksX = [...new Set([1, 10, 20, 30, nJornadas].filter((t) => t <= nJornadas))];
+const camino = datos.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(d.jornada).toFixed(1)} ${y(d.posicion).toFixed(1)}`).join(' ');
+const ultimo = datos[datos.length - 1];
+---
+<section id="estado" class="eq-sec" aria-labelledby="t-estado">
+  <div class="eq-sec__cab"><div><h2 id="t-estado">Estado del equipo</h2><p class="eq-sec__sub">Alineación, bajas, jugadores más utilizados y evolución en la clasificación de {nombre}.</p></div></div>
+  <div class="eq-dos">
+    <div class="eq-card eq-estado-b">
+      <h3 style="margin-top:0">Alineación del último partido</h3>
+      {once
+        ? <>
+          <p class="eq-meta"><b>{once.resultado}</b><br />{once.competicion} · {fechaLarga(once.fecha)}{once.formacion ? ` · ${once.formacion}` : ''}</p>
+          <div class="eq-once">
+            {lineas.map((pos) => {
+              const l = once.titulares.filter((j) => j.posicion === pos);
+              return l.length > 0 && (
+                <div class="eq-once__linea" aria-label={POSICION[pos].plural}>
+                  {l.map((j) => <span class="eq-once__j"><i>{j.dorsal ?? '–'}</i>{j.nombre}</span>)}
+                </div>
+              );
+            })}
+          </div>
+          {once.banquillo && once.banquillo.length > 0 && <p class="eq-nota-pie"><b>Banquillo:</b> {once.banquillo.map((j) => `${j.dorsal ?? '–'} ${j.nombre}`).join(' · ')}</p>}
+          {once.fuente && <p class="eq-nota-pie">Fuente: {once.fuente}</p>}
+        </>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span><br />Se publicará con el once del acta oficial del último partido.</p>}
+    </div>
+
+    <div class="eq-card eq-estado-b">
+      <h3 style="margin-top:0">Lesionados y sancionados</h3>
+      {bajas
+        ? <>
+          {bajas.lista.length > 0
+            ? <ul class="eq-movs">{bajas.lista.map((b) => <li class="eq-mov"><b>{b.nombre} <span class={`eq-et eq-et--${b.tipo}`}>{b.tipo === 'lesion' ? 'Lesión' : 'Sanción'}</span></b><span>{b.detalle}{b.regreso ? ` · vuelta prevista: ${b.regreso}` : ''}</span></li>)}</ul>
+            : <p class="eq-nota-pie" style="margin:0">Sin bajas confirmadas.</p>}
+          <p class="eq-nota-pie">Parte a {fechaLarga(bajas.fecha)}.{bajas.fuente ? ` Fuente: ${bajas.fuente}` : ''}</p>
+        </>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span><br />Se publicará con el parte médico y de sanciones oficial.</p>}
+    </div>
+
+    <div class="eq-card eq-estado-b">
+      <h3 style="margin-top:0">Los más utilizados</h3>
+      {usados.length > 0
+        ? <ol class="eq-barras">{usados.map((j) => <li><span>{j.nombre}</span><i style={`--w:${(j.stats!.minutos! / maxMin) * 100}%`} aria-hidden="true"></i><b>{numero(j.stats!.minutos!)} min</b></li>)}</ol>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span><br />Se calculará con los minutos de la temporada 2026/27 cuando haya estadísticas oficiales.</p>}
+    </div>
+
+    <div class="eq-card eq-estado-b">
+      <h3 style="margin-top:0">Posición por jornada</h3>
+      <svg class="eq-grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={datos.length > 0 ? `Posición de ${nombre} en la clasificación jornada a jornada; la última, en la jornada ${ultimo.jornada}, es el puesto ${ultimo.posicion}.` : `Gráfico de posición por jornada de ${nombre}: pendiente de datos verificados.`}>
+        {ticksY.map((t) => <g><line x1={ml} x2={W - mr} y1={y(t)} y2={y(t)} class={datos.length > 0 ? 'eq-g-rej' : 'eq-g-rej eq-g-rej--pend'} /><text x={ml - 8} y={y(t) + 4} text-anchor="end" class="eq-g-txt">{t}</text></g>)}
+        {ticksX.map((t) => <text x={x(t)} y={H - 8} text-anchor="middle" class="eq-g-txt">J{t}</text>)}
+        {datos.length > 1 && <path d={camino} class="eq-g-linea" />}
+        {datos.map((d) => <circle cx={x(d.jornada)} cy={y(d.posicion)} r="4.5" class="eq-g-punto"><title>{`Jornada ${d.jornada}: puesto ${d.posicion}`}</title></circle>)}
+        {datos.length > 0 && <text x={Math.min(x(ultimo.jornada) + 10, W - mr - 4)} y={y(ultimo.posicion) - 10} text-anchor={x(ultimo.jornada) > W - 60 ? 'end' : 'start'} class="eq-g-etq">{ultimo.posicion}.º</text>}
+      </svg>
+      {datos.length > 0
+        ? <details class="eq-g-tabla"><summary>Ver los datos en tabla</summary>
+            <table><thead><tr><th scope="col">Jornada</th><th scope="col">Puesto</th></tr></thead><tbody>{datos.map((d) => <tr><td>{d.jornada}</td><td>{d.posicion}.º</td></tr>)}</tbody></table>
+          </details>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span><br />El gráfico se dibujará con la clasificación oficial al cierre de cada jornada (1 = líder).</p>}
+    </div>
+  </div>
+</section>

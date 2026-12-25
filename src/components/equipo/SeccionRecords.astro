@@ -1,0 +1,22 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { slug, nombre, ficha } = Astro.props;
+const records = ficha.records ?? [];
+---
+<section id="records" class="eq-sec" aria-labelledby="t-records">
+  <div class="eq-sec__cab"><div><h2 id="t-records">Récords históricos</h2><p class="eq-sec__sub">Las marcas más destacadas de {nombre}. Solo se muestran cifras con fuente; si dos fuentes discrepan, se indica.</p></div></div>
+  {records.length === 0
+    ? <p class="eq-vacio">Los récords de {nombre} se publicarán cuando haya datos verificados.</p>
+    : <ul class="eq-records">
+        {records.map((r) => {
+          return (
+            <li class="eq-record">
+              <div><h3>{r.titulo}</h3><strong>{r.valor}</strong></div>
+              <p style="grid-column:1 / -1">{r.detalle}</p>
+              {r.nota && <p class="eq-record__nota">{r.nota}</p>}
+            </li>
+          );
+        })}
+      </ul>}
+</section>

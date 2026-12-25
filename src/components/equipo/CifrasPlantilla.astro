@@ -1,0 +1,47 @@
+---
+// «Plantilla en cifras»: todo se calcula a partir de la lista de jugadores de la ficha del club.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { cifrasPlantilla, decimal } from '../../lib/derivados';
+import { POSICION } from '../../data/clubes/utils';
+interface Props { nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const c = cifrasPlantilla(ficha);
+const pct = (n: number) => Math.round((n / (c?.n ?? 1)) * 100);
+const reparto = c ? (['POR', 'DEF', 'MED', 'DEL'] as const).map((p) => ({ nombre: POSICION[p].plural, n: c.porPosicion[p] })) : [];
+const mx = Math.max(1, ...reparto.map((r) => r.n));
+---
+<section id="cifras" class="eq-sec" aria-labelledby="t-cifras">
+  <div class="eq-sec__cab"><div><h2 id="t-cifras">Plantilla en cifras</h2><p class="eq-sec__sub">Un resumen de cómo es la plantilla de {nombre}, calculado con los jugadores que aparecen arriba.</p></div></div>
+  {!c
+    ? <p class="eq-vacio">Las cifras de la plantilla de {nombre} se publicarán cuando haya datos verificados.</p>
+    : <>
+      <dl class="eq-stats">
+        <div class="eq-stat"><dt>Jugadores</dt><dd>{c.n}</dd></div>
+        <div class="eq-stat"><dt>Edad media</dt><dd>{decimal(c.edadMedia)}</dd></div>
+        {c.canteranos === null
+          ? <div class="eq-stat"><dt>De la cantera <small>(pendiente de verificar)</small></dt><dd>—</dd></div>
+          : <div class="eq-stat"><dt>De la cantera <small>({pct(c.canteranos)} %)</small></dt><dd>{c.canteranos}</dd></div>}
+        <div class="eq-stat"><dt>No españoles <small>({pct(c.noEspanoles)} %)</small></dt><dd>{c.noEspanoles}</dd></div>
+        <div class="eq-stat"><dt>Nacionalidades</dt><dd>{c.nacionalidades}</dd></div>
+        {c.alturaMedia && <div class="eq-stat"><dt>Altura media</dt><dd>{Math.round(c.alturaMedia)} <small>cm</small></dd></div>}
+        {c.contratoEn2027 && <div class="eq-stat"><dt>Contrato hasta 2027 <small>(de {c.contratoEn2027.de} con dato)</small></dt><dd>{c.contratoEn2027.n}</dd></div>}
+      </dl>
+      <div class="eq-dos" style="margin-top:18px">
+        <div class="eq-card">
+          <h3 style="margin-top:0">Reparto por posiciones</h3>
+          <ul class="eq-reparto">
+            {reparto.map((r) => <li><span>{r.nombre}</span><i style={`--w:${(r.n / mx) * 100}%`} aria-hidden="true"></i><b>{r.n}</b></li>)}
+          </ul>
+        </div>
+        <div class="eq-card eq-extremos">
+          <h3 style="margin-top:0">Los extremos de la plantilla</h3>
+          <dl class="eq-datos" style="grid-template-columns:1fr">
+            <div><dt>Mayor</dt><dd>{c.mayor.nombre} · {c.mayor.edad} años</dd></div>
+            <div><dt>Más joven</dt><dd>{c.menor.nombre} · {c.menor.edad} años</dd></div>
+            {c.capitan && <div><dt>Capitán</dt><dd>{c.capitan}</dd></div>}
+          </dl>
+        </div>
+      </div>
+      <p class="eq-nota-pie">«No españoles» cuenta a los jugadores cuya nacionalidad registrada en la ficha no es España; no distingue la doble nacionalidad. La edad se calcula a la fecha en que se genera la web.</p>
+    </>}
+</section>

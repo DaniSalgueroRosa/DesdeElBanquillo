@@ -1,0 +1,699 @@
+{
+  "fotos/sevilla/estadio-panoramica": {
+    "autor": "Ungry Young Man",
+    "licencia": "CC BY 2.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Ramon_Sanchez_Pizjuan,_October_2015.jpg",
+    "archivoCommons": "Estadio Ramon Sanchez Pizjuan, October 2015.jpg",
+    "alt": "Panorámica nocturna del estadio Ramón Sánchez-Pizjuán",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/sevilla/aficion-gol-norte": {
+    "autor": "inkiboo (Flickr)",
+    "licencia": "CC BY 2.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_Gol_Norte_tifo-2007-04-05.jpg",
+    "archivoCommons": "Estadio Ramón Sánchez Pizjuán Gol Norte tifo-2007-04-05.jpg",
+    "alt": "Tifo en la grada de Gol Norte del Ramón Sánchez-Pizjuán",
+    "tipo": "estadio",
+    "anchos": [
+      800,
+      1200
+    ]
+  },
+  "fotos/sevilla/fachada-mosaico": {
+    "autor": "CarlosVdeHabsburgo",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mosaico_del_estadio_Ram%C3%B3n_S%C3%A1nchez-Pizju%C3%A1n.jpg",
+    "archivoCommons": "Mosaico del estadio Ramón Sánchez-Pizjuán.jpg",
+    "alt": "Mosaico con el escudo en la fachada del estadio",
+    "tipo": "estadio",
+    "anchos": [
+      800,
+      1200
+    ]
+  },
+  "fotos/alaves/estadio-panoramica": {
+    "autor": "Asturkian",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mendizorroza_tribune.jpg",
+    "archivoCommons": "Mendizorroza tribune.jpg",
+    "alt": "Estadio Mendizorroza",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/albacete/estadio-panoramica": {
+    "autor": "D7ckon",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte,_temporada_2018-19..jpg",
+    "archivoCommons": "Estadio Carlos Belmonte, temporada 2018-19..jpg",
+    "alt": "Estadio Municipal Carlos Belmonte",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/almeria/estadio-panoramica": {
+    "autor": "Almju",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_de_los_juegos_mediterr%C3%A1neos.jpg",
+    "archivoCommons": "Panorámica del Estadio de los juegos mediterráneos.jpg",
+    "alt": "Estadio U. D. Almería Stadium",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/andorra/estadio-panoramica": {
+    "autor": "Walmaul",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadi_Nacional_d%E2%80%98Andorra.jpg",
+    "archivoCommons": "Estadi Nacional d‘Andorra.jpg",
+    "alt": "Estadio Estadio de la FAF",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/athletic/estadio-panoramica": {
+    "autor": "Marco Almbauer",
+    "licencia": "CC0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg",
+    "archivoCommons": "Panorama im San Mamés Stadion.jpg",
+    "alt": "Estadio San Mamés",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/barcelona/estadio-panoramica": {
+    "autor": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2014._Camp_Nou._M%C3%A9s_que_un_club._Barcelona_B40.jpg",
+    "archivoCommons": "2014. Camp Nou. Més que un club. Barcelona B40.jpg",
+    "alt": "Estadio Camp Nou",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/betis/estadio-panoramica": {
+    "autor": "Lurk27",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica,_Estadio_Benito_Villamar%C3%ADn.jpg",
+    "archivoCommons": "Panorámica, Estadio Benito Villamarín.jpg",
+    "alt": "Estadio Benito Villamarín",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/atletico/estadio-panoramica": {
+    "autor": "Delfonso",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Wanda_Metropolitano_Innenansicht_Panorama.jpg",
+    "archivoCommons": "Wanda Metropolitano Innenansicht Panorama.jpg",
+    "alt": "Estadio Riyadh Air Metropolitano",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/trofeos/copa-del-rey": {
+    "autor": "CarlosVdeHabsburgo",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Copa_del_Rey_2010.jpg",
+    "archivoCommons": "Copa del Rey 2010.jpg",
+    "alt": "Trofeo de la Copa del Rey de fútbol, en una vitrina",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/supercopa-europa": {
+    "autor": "CarlosVdeHabsburgo",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Supercopa_de_Europa.jpg",
+    "archivoCommons": "Supercopa de Europa.jpg",
+    "alt": "Trofeo de la Supercopa de Europa de la UEFA, en una vitrina",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/champions-league": {
+    "autor": "Melon5541",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Champions_league_trophy.jpg",
+    "archivoCommons": "Champions league trophy.jpg",
+    "alt": "Trofeo de la UEFA Champions League",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/conference-league": {
+    "autor": "Totti",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:UEFA_Europa_Conference_League_Trophy.jpg",
+    "archivoCommons": "UEFA Europa Conference League Trophy.jpg",
+    "alt": "Trofeo de la UEFA Europa Conference League, en una vitrina",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/laliga": {
+    "autor": "Lisímaco de Egipto",
+    "licencia": "CC0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Trofeo_de_La_Liga_9900.jpg",
+    "archivoCommons": "Trofeo de La Liga 9900.jpg",
+    "alt": "Trofeo de LaLiga (campeón de Liga)",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/supercopa-espana": {
+    "autor": "Vincenzo.togni",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:The_trophy_of_the_Spanish_Super_Cup_1998,_won_by_RCD_Mallorca_against_FC_Barcelona.png",
+    "archivoCommons": "The trophy of the Spanish Super Cup 1998, won by RCD Mallorca against FC Barcelona.png",
+    "alt": "Trofeo de la Supercopa de España",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/trofeos/europa-league": {
+    "autor": "CarlosVdeHabsburgo",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Copas_de_la_UEFA.jpg",
+    "archivoCommons": "Copas de la UEFA.jpg",
+    "alt": "Trofeo de la Copa de la UEFA / UEFA Europa League, en el museo del Sevilla FC",
+    "tipo": "trofeo",
+    "anchos": [
+      192,
+      384
+    ]
+  },
+  "fotos/burgos/estadio-panoramica": {
+    "autor": "AGS1980",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:1920x1080a_31125023el-plantio-web.jpg",
+    "archivoCommons": "1920x1080a 31125023el-plantio-web.jpg",
+    "alt": "Estadio Municipal de El Plantío",
+    "tipo": "estadio",
+    "anchos": [
+      1280
+    ]
+  },
+  "fotos/cadiz/estadio-panoramica": {
+    "autor": "El Pantera",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:C%C3%A1diz-IMG_20240622_180308.jpg",
+    "archivoCommons": "Cádiz-IMG 20240622 180308.jpg",
+    "alt": "Estadio JP Financial Stadium",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/castellon/estadio-panoramica": {
+    "autor": "Basavisaldo",
+    "licencia": "Public domain",
+    "licenciaUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "pagina": "https://commons.wikimedia.org/wiki/File:CS-NUM.JPG",
+    "archivoCommons": "CS-NUM.JPG",
+    "alt": "Estadio Skyfi Castalia",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920
+    ]
+  },
+  "fotos/celta/estadio-panoramica": {
+    "autor": "Rion Tools",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_de_Bala%C3%ADdos,_Vigo.jpg",
+    "archivoCommons": "Estadio de Balaídos, Vigo.jpg",
+    "alt": "Estadio Abanca Balaídos",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/celta-fortuna/estadio-panoramica": {
+    "autor": "Josiii1971",
+    "licencia": "Public domain",
+    "licenciaUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_municipal_de_Barreiro.jpg",
+    "archivoCommons": "Estadio municipal de Barreiro.jpg",
+    "alt": "Estadio Campo municipal de Barreiro",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920
+    ]
+  },
+  "fotos/cordoba/estadio-panoramica": {
+    "autor": "Miguelazo84",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:ArcangelCordoba2Lega3.jpg",
+    "archivoCommons": "ArcangelCordoba2Lega3.jpg",
+    "alt": "Estadio Nuevo Arcángel",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/deportivo/estadio-panoramica": {
+    "autor": "HausOf_Diegoo from Caracas, Venezuela",
+    "licencia": "CC BY 2.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_de_Riazor_-_2.jpg",
+    "archivoCommons": "Estadio de Riazor - 2.jpg",
+    "alt": "Estadio Riazor",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/eibar/estadio-panoramica": {
+    "autor": "Gartxoak",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ipurua_2016.jpg",
+    "archivoCommons": "Ipurua 2016.jpg",
+    "alt": "Estadio Ipurúa",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/elche/estadio-panoramica": {
+    "autor": "Victormartinezm",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mart%C3%ADnez_Valero_(interior_-_2015).jpg",
+    "archivoCommons": "Martínez Valero (interior - 2015).jpg",
+    "alt": "Estadio Martínez Valero",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/eldense/estadio-panoramica": {
+    "autor": "FoxR",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Nuevo_Pepico_Amat_Elda.JPG",
+    "archivoCommons": "Nuevo Pepico Amat Elda.JPG",
+    "alt": "Estadio Nuevo Pepico Amat",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/espanyol/estadio-panoramica": {
+    "autor": "Elemaki",
+    "licencia": "CC BY 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:EstadioRCDE_Pano.jpg",
+    "archivoCommons": "EstadioRCDE Pano.jpg",
+    "alt": "Estadio RCDE Stadium",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/getafe/estadio-panoramica": {
+    "autor": "Miguelazo84",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Getafe0-0Lega2018.jpg",
+    "archivoCommons": "Getafe0-0Lega2018.jpg",
+    "alt": "Estadio Coliseum",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/girona/estadio-panoramica": {
+    "autor": "jmsolerb",
+    "licencia": "CC BY 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Girona_FC_en_colores_-_panoramio.jpg",
+    "archivoCommons": "Girona FC en colores - panoramio.jpg",
+    "alt": "Estadio Municipal de Montilivi",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/granada/estadio-panoramica": {
+    "autor": "Xavi75012",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Photo_panoramique_du_Nuevo_Los_Carmenes_%C3%A0_Grenade.jpg",
+    "archivoCommons": "Photo panoramique du Nuevo Los Carmenes à Grenade.jpg",
+    "alt": "Estadio Nuevo Estadio de Los Cármenes",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/las-palmas/estadio-panoramica": {
+    "autor": "Merelun",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Gran_Canaria.jpg",
+    "archivoCommons": "Estadio Gran Canaria.jpg",
+    "alt": "Estadio Gran Canaria",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/leganes/estadio-panoramica": {
+    "autor": "Miguelazo84",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lega1-1Geta2018.jpg",
+    "archivoCommons": "Lega1-1Geta2018.jpg",
+    "alt": "Estadio Municipal de Butarque",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/levante/estadio-panoramica": {
+    "autor": "Francesc Fort",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadi_Ciutat_de_Val%C3%A8ncia_interior_3.jpg",
+    "archivoCommons": "Estadi Ciutat de València interior 3.jpg",
+    "alt": "Estadio Ciutat de Valencia",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/malaga/estadio-panoramica": {
+    "autor": "Epizentrum",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:M%C3%A1laga_Estadio_de_F%C3%BAtbol_La_Rosaleda.20121231.jpg",
+    "archivoCommons": "Málaga Estadio de Fútbol La Rosaleda.20121231.jpg",
+    "alt": "Estadio La Rosaleda",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/mallorca/estadio-panoramica": {
+    "autor": "Joan Gené",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mallorca_-_Bar%C3%A7a_2022.jpg",
+    "archivoCommons": "Mallorca - Barça 2022.jpg",
+    "alt": "Estadio Mallorca Son Moix",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/osasuna/estadio-panoramica": {
+    "autor": "Esuescucre1",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sadar_Stadium.jpg",
+    "archivoCommons": "Sadar Stadium.jpg",
+    "alt": "Estadio El Sadar",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/oviedo/estadio-panoramica": {
+    "autor": "NibasH",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Tartiere_-_Oviedo_-_panoramio.jpg",
+    "archivoCommons": "Estadio Carlos Tartiere - Oviedo - panoramio.jpg",
+    "alt": "Estadio Carlos Tartiere",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/racing/estadio-panoramica": {
+    "autor": "Edubermu99",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_Eduardo_Berm%C3%BAdez_para_los_Campos_de_Sport_de_El_Sardinero.jpg",
+    "archivoCommons": "Fotografía Eduardo Bermúdez para los Campos de Sport de El Sardinero.jpg",
+    "alt": "Estadio El Sardinero",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/rayo/estadio-panoramica": {
+    "autor": "Davicilio20",
+    "licencia": "CC0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Campo_de_f%C3%BAtbol_de_Vallecas_en_el_descanso_del_Rayo_Vallecano_-_Real_Betis_23-24.jpg",
+    "archivoCommons": "Campo de fútbol de Vallecas en el descanso del Rayo Vallecano - Real Betis 23-24.jpg",
+    "alt": "Estadio Estadio de Vallecas",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/real-madrid/estadio-panoramica": {
+    "autor": "Julietapeseta",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabeu_por_dentro.jpg",
+    "archivoCommons": "Santiago Bernabeu por dentro.jpg",
+    "alt": "Estadio Santiago Bernabéu",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920
+    ]
+  },
+  "fotos/real-sociedad/estadio-panoramica": {
+    "autor": "Bhgh543bgf",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Anoeta_estadioa,_2020-9-8,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
+    "archivoCommons": "Anoeta estadioa, 2020-9-8, Donostia, Gipuzkoa, Euskal Herria.jpg",
+    "alt": "Estadio Estadio de Anoeta",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/real-sociedad-b/estadio-panoramica": {
+    "autor": "Ketari",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ketari-20071109093740.jpg",
+    "archivoCommons": "Ketari-20071109093740.jpg",
+    "alt": "Estadio Estadio de Zubieta",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/sabadell/estadio-panoramica": {
+    "autor": "Aleexrz",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Novacreualta2013.jpg",
+    "archivoCommons": "Novacreualta2013.jpg",
+    "alt": "Estadio Nova Creu Alta",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920
+    ]
+  },
+  "fotos/sporting/estadio-panoramica": {
+    "autor": "HesselinK",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Interior_de_El_Molin%C3%B3n.JPG",
+    "archivoCommons": "Interior de El Molinón.JPG",
+    "alt": "Estadio Estadio El Molinón",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/tenerife/estadio-panoramica": {
+    "autor": "Mentxuwiki",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Estadio_Heliodoro_Rodr%C3%ADguez_L%C3%B3pez.jpg",
+    "archivoCommons": "Estadio Heliodoro Rodríguez López.jpg",
+    "alt": "Estadio Heliodoro Rodríguez López",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/valencia/estadio-panoramica": {
+    "autor": "Falconaumanni",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Algeciras_CF_Mestalla_2014_02.JPG",
+    "archivoCommons": "Algeciras CF Mestalla 2014 02.JPG",
+    "alt": "Estadio Mestalla",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/valladolid/estadio-panoramica": {
+    "autor": "Miguelazo84",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Valladolid_2-4Lega2018.jpg",
+    "archivoCommons": "Valladolid 2-4Lega2018.jpg",
+    "alt": "Estadio José Zorrilla",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "fotos/villarreal/estadio-panoramica": {
+    "autor": "Frank94Rock",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:ESTADIO3.jpg",
+    "archivoCommons": "ESTADIO3.jpg",
+    "alt": "Estadio Estadio de la Cerámica",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1920
+    ]
+  },
+  "fotos/ceuta/estadio-panoramica": {
+    "autor": "Football Stadiums",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:6092c97fa861df960efb2efd_Estadio-Murube-1.jpg",
+    "archivoCommons": "6092c97fa861df960efb2efd Estadio-Murube-1.jpg",
+    "alt": "Estadio Municipal Alfonso Murube",
+    "tipo": "estadio",
+    "anchos": [
+      1280,
+      1600
+    ]
+  }
+}

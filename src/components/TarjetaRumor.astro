@@ -1,0 +1,39 @@
+---
+// Tarjeta de rumor: siempre atribuido, con la fecha de la fuente y el aviso «sin confirmar». Toda la tarjeta lleva a la fuente (enlace externo).
+import type { Rumor } from '../data/mercado-movimientos';
+import EscudoLink from './EscudoLink.astro';
+interface Props { rumor: Rumor }
+const { rumor: r } = Astro.props;
+const fecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(`${r.fecha}T12:00:00+01:00`));
+const desmentido = r.estado === 'desmentido';
+---
+<article class:list={['tarjeta', 'rumor', { desmentido }]}>
+  <div class="cab">
+    <span class:list={['sello', { 'sello--no': desmentido }]}>{desmentido ? 'Desmentido' : 'Rumor · sin confirmar'}</span>
+    <time class="meta" datetime={r.fecha}>{fecha}</time>
+  </div>
+  <h3 class="tit">{r.titulo}</h3>
+  <p class="res">{r.resumen}</p>
+  {r.nota && <p class="nota"><strong>Ojo:</strong> {r.nota}</p>}
+  <div class="pie">
+    <span class="clubes">{(r.equipos ?? []).map((s) => <EscudoLink slug={s} tam={24} />)}</span>
+    <a class="leer" href={r.fuente.url} target="_blank" rel="noopener noreferrer" aria-label={`Leer en ${r.fuente.nombre}: ${r.titulo} (se abre en otra pestaña)`}>
+      {r.atribuido ? `Según ${r.atribuido} · ` : ''}Leer en {r.fuente.nombre} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
+<style>
+  .rumor { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; height: 100%; transition: border-color .2s, transform .2s; }
+  .rumor:hover, .rumor:focus-within { border-color: var(--acento); transform: translateY(-2px); }
+  .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sello { display: inline-block; padding: 2px 10px; border: 1px dashed var(--acento); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); }
+  .sello--no { border-style: solid; border-color: #f87171; color: #f87171; }
+  .tit { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600; }
+  .res { margin: 0; font-size: 15px; color: var(--texto-2); }
+  .nota { margin: 0; font-size: 13px; color: var(--apagado); border-left: 2px solid #475569; padding-left: 10px; }
+  .pie { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .clubes { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  .leer { font-size: 14px; font-weight: 600; color: var(--acento); text-decoration: none; }
+  .leer::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .desmentido .tit { text-decoration: line-through; text-decoration-color: #f87171; }
+</style>

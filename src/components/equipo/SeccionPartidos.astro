@@ -1,0 +1,107 @@
+---
+import { partidosDe, competicion, equipo, datosReales } from '../../lib/datos';
+import FilaPartido from './FilaPartido.astro';
+import Ejemplo from '../Ejemplo.astro';
+import FuenteDatos from '../FuenteDatos.astro';
+import { fichaDe } from '../../data/clubes';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const e = equipo(slug);
+const c = competicion(e.competicion)!;
+const todos = partidosDe(slug);
+const proximos = todos.filter((p) => p.estado !== 'finalizado');
+const resultados = todos.filter((p) => p.estado === 'finalizado').reverse();
+
+// «Añadir a mi calendario» (.ics): solo con partidos reales y con fecha y hora confirmadas. Con datos de ejemplo, el botón queda desactivado.
+const reales = proximos.filter((p) => !p.id.startsWith('ejemplo-') && p.estado === 'programado');
+const eventos = reales.map((p) => {
+  const l = equipo(p.local), v = equipo(p.visitante);
+  return {
+    id: p.id,
+    inicio: new Date(p.fecha).toISOString(),
+    titulo: `${l.nombre} - ${v.nombre}`,
+    descripcion: [competicion(p.competicion)?.nombre, p.jornada, p.operador?.length ? `Dónde ver: ${p.operador.join(', ')}` : ''].filter(Boolean).join(' · '),
+    lugar: p.estadio ?? fichaDe(p.local).estadio?.nombre ?? '',
+  };
+});
+---
+<section id="partidos" class="eq-sec" aria-labelledby="t-partidos">
+  <div class="eq-sec__cab">
+    <div><h2 id="t-partidos">Partidos</h2><p class="eq-sec__sub">Calendario y resultados de {e.nombre} en {c.nombre}. Pulsa el escudo de cualquier rival para ir a su página.</p></div>
+    <Ejemplo />
+  </div>
+  <div class="eq-dos">
+    <div>
+      <h3 style="margin-top:0">Próximos partidos</h3>
+      {proximos.length > 0
+        ? <ul class="eq-lista">{proximos.slice(0, 4).map((p) => <FilaPartido partido={p} />)}</ul>
+        : <p class="eq-vacio">No hay partidos programados todavía.</p>}
+    </div>
+    <div>
+      <h3 style="margin-top:0">Últimos resultados</h3>
+      {resultados.length > 0
+        ? <ul class="eq-lista">{resultados.slice(0, 4).map((p) => <FilaPartido partido={p} />)}</ul>
+        : <p class="eq-vacio">Los resultados aparecerán aquí cuando se jueguen los partidos.</p>}
+    </div>
+  </div>
+  <div class="eq-ics">
+    <button type="button" class="eq-boton eq-boton--linea" id="eq-ics" data-slug={slug} disabled={eventos.length === 0}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"></path></svg>
+      Añadir a mi calendario
+    </button>
+    <p class="eq-nota-pie" style="margin:0">{eventos.length > 0
+      ? `Descarga un archivo .ics con ${eventos.length === 1 ? 'el próximo partido' : `los próximos ${eventos.length} partidos`}; se abre con Google Calendar, Apple Calendar u Outlook.`
+      : datosReales
+        ? 'Ahora mismo no hay próximos partidos con fecha y hora confirmadas.'
+        : 'Disponible cuando el calendario sea el oficial: ahora hay partidos de ejemplo y no se deben guardar en una agenda.'}</p>
+  </div>
+  {eventos.length > 0 && <script type="application/json" id="eq-ics-datos" set:html={JSON.stringify(eventos)}></script>}
+  <p class="eq-nota-pie">Dónde ver: se indica en cada partido cuando hay una asignación de televisión verificada.</p>
+  <details class="eq-cal">
+    <summary>{datosReales ? 'Partidos con fecha confirmada de la temporada 2026/27' : 'Calendario de la temporada 2026/27'} ({todos.length} {todos.length === 1 ? 'partido' : 'partidos'})</summary>
+    {todos.length > 0 ? <ul class="eq-lista">{todos.map((p) => <FilaPartido partido={p} />)}</ul> : <p class="eq-vacio" style="margin-top:14px">El calendario completo se publicará cuando esté disponible.</p>}
+  </details>
+  <p class="eq-nota-pie"><a href={`/${c.slug}/#clasificacion`}>Ver la clasificación de {c.nombre} →</a></p>
+  <FuenteDatos comp={c.slug} />
+</section>
+<script>
+  // Genera el archivo .ics en el navegador con los partidos de la sección (formato iCalendar, RFC 5545).
+  const boton = document.getElementById('eq-ics') as HTMLButtonElement | null;
+  const crudos = document.getElementById('eq-ics-datos')?.textContent;
+  if (boton && crudos) {
+    type Ev = { id: string; inicio: string; titulo: string; descripcion: string; lugar: string };
+    const eventos: Ev[] = JSON.parse(crudos);
+    const utc = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const esc = (t: string) => t.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    // Las líneas de un .ics no pueden pasar de 75 octetos: se pliegan con un espacio al principio de la continuación.
+    const plegar = (linea: string) => {
+      const enc = new TextEncoder(); const partes: string[] = []; let actual = ''; let bytes = 0;
+      for (const ch of linea) {
+        const n = enc.encode(ch).length;
+        if (bytes + n > (partes.length === 0 ? 75 : 74)) { partes.push(actual); actual = ''; bytes = 0; }
+        actual += ch; bytes += n;
+      }
+      partes.push(actual);
+      return partes.map((p, i) => (i === 0 ? p : ' ' + p)).join('\r\n');
+    };
+    boton.addEventListener('click', () => {
+      const ahora = utc(new Date());
+      const lineas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Desde el banquillo//Calendario//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+      for (const ev of eventos) {
+        const ini = new Date(ev.inicio);
+        const fin = new Date(ini.getTime() + 2 * 60 * 60 * 1000);
+        lineas.push('BEGIN:VEVENT', `UID:${ev.id}@desdeelbanquillo`, `DTSTAMP:${ahora}`, `DTSTART:${utc(ini)}`, `DTEND:${utc(fin)}`, `SUMMARY:${esc(ev.titulo)}`);
+        if (ev.descripcion) lineas.push(`DESCRIPTION:${esc(ev.descripcion)}`);
+        if (ev.lugar) lineas.push(`LOCATION:${esc(ev.lugar)}`);
+        lineas.push('END:VEVENT');
+      }
+      lineas.push('END:VCALENDAR');
+      const blob = new Blob([lineas.map(plegar).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${boton.dataset.slug ?? 'equipo'}-calendario.ics`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+</script>

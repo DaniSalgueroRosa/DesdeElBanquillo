@@ -1,0 +1,56 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+import { clasificacion, competicion, equipo } from '../../lib/datos';
+import { nacionalidad } from '../../data/clubes/utils';
+import Ejemplo from '../Ejemplo.astro';
+import FuenteDatos from '../FuenteDatos.astro';
+import { datosReales } from '../../lib/datos';
+interface Props { slug: string; ficha: FichaClub }
+const { slug, ficha } = Astro.props;
+const e = equipo(slug);
+// Una tabla de estadísticas por competición disputada (hoy solo la liga; la Copa o Europa se añadirían aquí).
+const competiciones = [competicion(e.competicion)!];
+const plantilla = ficha.plantilla ?? [];
+const top = (clave: 'goles' | 'asistencias' | 'minutos') =>
+  plantilla.filter((j) => (j.stats?.[clave] ?? 0) > 0).sort((a, b) => (b.stats![clave] ?? 0) - (a.stats![clave] ?? 0)).slice(0, 3);
+const listas = [
+  { t: 'Máximos goleadores', k: 'goles' as const },
+  { t: 'Máximos asistentes', k: 'asistencias' as const },
+  { t: 'Más minutos', k: 'minutos' as const },
+];
+---
+<section id="temporada" class="eq-sec" aria-labelledby="t-temporada">
+  <div class="eq-sec__cab">
+    <div><h2 id="t-temporada">Temporada 2026/27</h2><p class="eq-sec__sub">Estadísticas de {e.nombre} por competición.</p></div>
+    <div class="eq-temp-sel" role="group" aria-label="Temporada">
+      <button type="button" aria-pressed="true">2026/27</button>
+      <button type="button" disabled title="Se añadirán cuando haya datos fiables">Anteriores · pendiente</button>
+    </div>
+  </div>
+  {competiciones.map((c) => {
+    const f = clasificacion(c.slug).find((x) => x.slug === slug)!;
+    const cifras = [['Posición', datosReales ? `${f.pos}.º` : '—'], ['Puntos', f.pts], ['Partidos', f.pj], ['Victorias', f.g], ['Empates', f.e], ['Derrotas', f.p], ['Goles a favor', f.gf], ['Goles en contra', f.gc], ['Dif. goles', f.gf - f.gc]];
+    return (
+      <div class="eq-card" style="margin-bottom:18px">
+        <div class="eq-sec__cab" style="margin-bottom:16px"><h3 style="margin:0">{c.nombre}</h3><Ejemplo /></div>
+        <dl class="eq-cifras">
+          {cifras.map(([t, n]) => <div class={t === 'Puntos' ? 'eq-cifras__pts' : undefined}><dd>{n}</dd><dt>{t}</dt></div>)}
+        </dl>
+        <FuenteDatos comp={c.slug} />
+      </div>
+    );
+  })}
+  <div class="eq-tres">
+    {listas.map((l) => {
+      const t = top(l.k);
+      return (
+        <div class="eq-card eq-top">
+          <h4>{l.t}</h4>
+          {t.length > 0
+            ? <ol>{t.map((j) => <li><span>{j.nombre}</span><b>{j.stats![l.k]}</b></li>)}</ol>
+            : <p class="eq-nota-pie" style="margin:0">Sin datos de la temporada todavía.</p>}
+        </div>
+      );
+    })}
+  </div>
+</section>

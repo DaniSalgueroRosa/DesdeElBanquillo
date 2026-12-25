@@ -1,0 +1,87 @@
+---
+// Página de equipo universal (modelo Premium). Una sola plantilla para los 42 clubes:
+// el diseño no cambia de un club a otro; solo cambian el color (equipos.ts) y los datos (data/clubes/<slug>.ts).
+import '../../styles/equipo.css';
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/equipo/Cabecera.astro';
+import PanelNoticias from '../../components/equipo/PanelNoticias.astro';
+import SeccionNoticias from '../../components/equipo/SeccionNoticias.astro';
+import SeccionPartidos from '../../components/equipo/SeccionPartidos.astro';
+import SeccionPlantilla from '../../components/equipo/SeccionPlantilla.astro';
+import SeccionTemporada from '../../components/equipo/SeccionTemporada.astro';
+import SeccionClub from '../../components/equipo/SeccionClub.astro';
+import SeccionEquipaciones from '../../components/equipo/SeccionEquipaciones.astro';
+import SeccionPalmares from '../../components/equipo/SeccionPalmares.astro';
+import SeccionGoleadores from '../../components/equipo/SeccionGoleadores.astro';
+import SeccionRecords from '../../components/equipo/SeccionRecords.astro';
+import SeccionAficion from '../../components/equipo/SeccionAficion.astro';
+import CifrasPlantilla from '../../components/equipo/CifrasPlantilla.astro';
+import SeccionEstado from '../../components/equipo/SeccionEstado.astro';
+import SeccionMercado from '../../components/equipo/SeccionMercado.astro';
+import Directiva from '../../components/equipo/Directiva.astro';
+import SeccionHistoria from '../../components/equipo/SeccionHistoria.astro';
+import SeccionRival from '../../components/equipo/SeccionRival.astro';
+import SeccionPreguntas from '../../components/equipo/SeccionPreguntas.astro';
+import SeccionQuiz from '../../components/equipo/SeccionQuiz.astro';
+import BotonMiEquipo from '../../components/equipo/BotonMiEquipo.astro';
+import Creditos from '../../components/equipo/Creditos.astro';
+import { EQUIPOS, competicion } from '../../lib/datos';
+import { fichaDe } from '../../data/clubes';
+import { fotoValida, srcMedia } from '../../data/clubes/utils';
+import { quizDeClub } from '../../lib/quizClub';
+
+export function getStaticPaths() {
+  return EQUIPOS.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props;
+const c = competicion(e.competicion)!;
+const ficha = fichaDe(e.slug);
+const foto = fotoValida(ficha.estadio?.foto);
+const hayQuiz = quizDeClub(e.slug) !== null;
+
+// Color del club sobre fondo blanco: si es demasiado claro para leerse como texto, se oscurece.
+const luminancia = (hex: string) => {
+  const n = parseInt(hex.replace('#', ''), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const txt = luminancia(e.color) > 0.3 ? `color-mix(in srgb, ${e.color} 45%, #000)` : e.color;
+const tema = `--club:${e.color};--club-sobre:${e.texto};--club-txt:${txt}`;
+---
+<Base
+  titulo={e.nombre}
+  descripcion={`${e.nombre}: partidos, plantilla por posiciones, directiva, historia, rival histórico, palmarés y goleadores históricos.`}
+  cabecera={false}
+  imagen={foto ? srcMedia(foto) : undefined}
+  noindex={ficha.estado !== 'completa'}
+>
+  <div class="eq" style={tema}>
+    <Cabecera slug={e.slug} nombre={e.nombre} competicion={e.competicion} frase={ficha.frase} foto={foto} estadio={ficha.estadio?.nombre} estado={ficha.estado} />
+    <PanelNoticias slug={e.slug} nombre={e.nombre} noticias={ficha.noticias ?? []} />
+    <BotonMiEquipo slug={e.slug} nombre={e.nombre} />
+    <nav class="eq-accesos" aria-label="Secciones de la página">
+      <a href="#partidos">Partidos</a><a href="#estado">Estado del equipo</a><a href="#plantilla">Plantilla</a><a href="#cifras">En cifras</a><a href="#mercado">Altas y bajas</a>
+      <a href="#temporada">Temporada 2026/27</a><a href="#club">El club</a><a href="#directiva">Directiva</a><a href="#historia">Historia</a><a href="#equipaciones">Equipaciones</a>
+      <a href="#palmares">Palmarés</a><a href="#rival">Rival histórico</a><a href="#goleadores">Goleadores históricos</a><a href="#records">Récords</a>{hayQuiz && <a href="#quiz">Quiz</a>}<a href="#preguntas">Preguntas</a>
+    </nav>
+    <SeccionNoticias slug={e.slug} nombre={e.nombre} noticias={ficha.noticias ?? []} />
+    <SeccionPartidos slug={e.slug} />
+    <SeccionEstado slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <SeccionPlantilla slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <CifrasPlantilla nombre={e.nombre} ficha={ficha} />
+    <SeccionMercado nombre={e.nombre} ficha={ficha} />
+    <SeccionTemporada slug={e.slug} ficha={ficha} />
+    <SeccionClub slug={e.slug} ficha={ficha} />
+    <Directiva nombre={e.nombre} ficha={ficha} />
+    <SeccionHistoria nombre={e.nombre} ficha={ficha} />
+    <SeccionEquipaciones slug={e.slug} ficha={ficha} />
+    <SeccionPalmares nombre={e.nombre} ficha={ficha} />
+    <SeccionRival slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <SeccionGoleadores slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <SeccionRecords slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <SeccionAficion slug={e.slug} ficha={ficha} />
+    <SeccionQuiz slug={e.slug} nombre={e.nombre} />
+    <SeccionPreguntas slug={e.slug} nombre={e.nombre} ficha={ficha} />
+    <Creditos ficha={ficha} />
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+import PaginaLiga from '../components/PaginaLiga.astro';
+// Colores de zona tomados de la clasificación oficial de laliga.com.
+const zonas = [
+  { clase: 'ucl', nombre: 'Champions League', color: '#08237f', texto: '#ffffff', desde: 1, hasta: 4 },
+  { clase: 'uel', nombre: 'Europa League', color: '#ff6900', texto: '#ffffff', desde: 5, hasta: 5 },
+  { clase: 'uecl', nombre: 'Conference League', color: '#00aa20', texto: '#ffffff', desde: 6, hasta: 6 },
+  { clase: 'desc', nombre: 'Descenso', color: '#00d4d6', texto: '#00001b', desde: 18, hasta: 20 },
+];
+---
+<PaginaLiga slug="laliga" acento="#ff4b44" acentoOsc="#e5433d" acentoSuave="rgba(255,75,68,.12)" zonas={zonas}
+  notaZonas="Zonas orientativas: dependen de la Copa del Rey y de las plazas europeas de cada temporada." />

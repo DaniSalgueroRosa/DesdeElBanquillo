@@ -1,0 +1,62 @@
+---
+// Pie de la página de equipo: de dónde sale cada fotografía y de dónde salen los datos. Todo en desplegables.
+// Cualquier foto que se use en la ficha debe tener su entrada en creditos.json; aquí se listan todas, agrupadas.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { creditoDe, fechaLarga, trofeoDe } from '../../data/clubes/utils';
+import type { Credito } from '../../data/clubes/utils';
+interface Props { ficha: FichaClub }
+const { ficha } = Astro.props;
+
+const rutas = new Set<string>();
+for (const f of [ficha.estadio?.foto, ficha.fotoAficion, ficha.fotoFachada]) if (f) rutas.add(f.base);
+for (const q of ficha.equipaciones ?? []) if (q.foto) rutas.add(q.foto.base);
+for (const g of ficha.palmares ?? []) for (const c of g.competiciones) { const t = trofeoDe(c); if (t) rutas.add(t.base); }
+
+const fotos = [...rutas].map((r) => creditoDe(r)).filter((c): c is Credito => c !== null);
+const grupos: [string, Credito[]][] = [
+  ['Estadio, afición y club', fotos.filter((c) => c.tipo !== 'trofeo' && c.tipo !== 'equipacion')],
+  ['Equipaciones', fotos.filter((c) => c.tipo === 'equipacion')],
+  ['Trofeos', fotos.filter((c) => c.tipo === 'trofeo')],
+];
+const fuentes = ficha.fuentes ?? [];
+const hayEquipaciones = (ficha.equipaciones ?? []).length > 0;
+---
+<section id="creditos" class="eq-sec eq-fuentes" aria-label="Fuentes y créditos">
+  <details class="eq-desplegable">
+    <summary>Fototeca{fotos.length > 0 ? ` · ${fotos.length} ${fotos.length === 1 ? 'foto' : 'fotos'}` : ''}</summary>
+    <div class="eq-fuentes__cuerpo">
+      <p>De dónde sale cada imagen de esta página: autor, licencia y origen.</p>
+      {fotos.length === 0 && <p>Esta página todavía no usa fotografías de terceros.</p>}
+      {grupos.filter(([, l]) => l.length > 0).map(([titulo, lista]) => (
+        <section class={lista.length > 6 ? 'eq-fuentes__ancho' : undefined}>
+          <h3>{titulo}</h3>
+          <ul>
+            {lista.map((c) => (
+              <li>
+                {c.alt}. Foto: {c.autor}
+                {c.licencia && <> · {c.licenciaUrl ?? c.pagina ? <a href={c.licenciaUrl ?? c.pagina} rel="noopener" target="_blank">{c.licencia}</a> : c.licencia}</>}
+                {c.origen === 'aportada'
+                  ? <> · Origen: {c.fuenteTxt ?? 'aportada por el editor de la web'}{c.pagina && <> · <a href={c.pagina} rel="noopener" target="_blank">ver original</a></>}</>
+                  : c.pagina && <> · <a href={c.pagina} rel="noopener" target="_blank">ver en Wikimedia Commons</a></>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section class="eq-fuentes__aviso">
+        <p>Los escudos son marcas registradas de sus clubes y proceden de laliga.com.</p>
+        {hayEquipaciones && <p>Las camisetas dibujadas en «Equipaciones» son ilustraciones propias y orientativas: no reproducen el diseño oficial ni llevan escudos, patrocinadores ni marcas.</p>}
+      </section>
+    </div>
+  </details>
+
+  <details class="eq-desplegable">
+    <summary>Fuentes de los datos{ficha.actualizado ? ` · actualizado el ${fechaLarga(ficha.actualizado)}` : ''}</summary>
+    <div class="eq-fuentes__cuerpo">
+      <section>
+        <ul>{fuentes.map((f) => <li><a href={f.url} rel="noopener" target="_blank">{f.nombre}</a>: {f.usado}.</li>)}</ul>
+        {fuentes.length === 0 && <p>Pendiente de datos verificados.</p>}
+      </section>
+    </div>
+  </details>
+</section>

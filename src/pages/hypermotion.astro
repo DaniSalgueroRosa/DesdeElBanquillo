@@ -1,0 +1,11 @@
+---
+import PaginaLiga from '../components/PaginaLiga.astro';
+// Turquesa oficial de Segunda en laliga.com (#00D4D6, oscuro #03B4B6). Zonas del reglamento de LALIGA HYPERMOTION.
+const zonas = [
+  { clase: 'asc', nombre: 'Ascenso directo', color: '#00001b', texto: '#ffffff', desde: 1, hasta: 2 },
+  { clase: 'prom', nombre: 'Promoción de ascenso', color: '#00d4d6', texto: '#00001b', desde: 3, hasta: 6 },
+  { clase: 'desc', nombre: 'Descenso a Primera Federación', color: '#ff4b44', texto: '#ffffff', desde: 19, hasta: 22 },
+];
+---
+<PaginaLiga slug="hypermotion" acento="#00d4d6" acentoOsc="#03b4b6" acentoSuave="rgba(0,212,214,.14)" sobreAcento="#00001b" zonas={zonas}
+  notaZonas="Los dos primeros suben directos y del 3.º al 6.º juegan la promoción. Los filiales no pueden ascender si su primer equipo está en Primera." />

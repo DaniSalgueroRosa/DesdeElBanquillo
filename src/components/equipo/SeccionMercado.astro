@@ -1,0 +1,39 @@
+---
+// Altas y bajas. Las cesiones salen de la lista de la plantilla; el resto del mercado solo se muestra con datos verificados.
+import type { FichaClub, MovimientoMercado } from '../../data/clubes/tipos';
+import { edad, POSICION, fechaLarga } from '../../data/clubes/utils';
+interface Props { nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const m = ficha.mercado;
+const llegan = (ficha.plantilla ?? []).filter((j) => j.cedidoDe);
+const salen = ficha.cedidos ?? [];
+---
+<section id="mercado" class="eq-sec" aria-labelledby="t-mercado">
+  <div class="eq-sec__cab"><div><h2 id="t-mercado">Altas y bajas</h2><p class="eq-sec__sub">Movimientos de {nombre} en el mercado de la temporada 2026/27.</p></div></div>
+  {m
+    ? <div class="eq-dos">
+        <div class="eq-card"><h3 style="margin-top:0">Altas</h3>{m.altas.length > 0 ? <ul class="eq-movs">{m.altas.map((x) => <li class="eq-mov"><b>{x.nombre}</b><span>{x.posicion ? POSICION[x.posicion].una + ' · ' : ''}{x.club}{x.detalle ? ' · ' + x.detalle : ''}</span></li>)}</ul> : <p class="eq-nota-pie" style="margin:0">Sin altas registradas.</p>}</div>
+        <div class="eq-card"><h3 style="margin-top:0">Bajas</h3>{m.bajas.length > 0 ? <ul class="eq-movs">{m.bajas.map((x) => <li class="eq-mov"><b>{x.nombre}</b><span>{x.posicion ? POSICION[x.posicion].una + ' · ' : ''}{x.club}{x.detalle ? ' · ' + x.detalle : ''}</span></li>)}</ul> : <p class="eq-nota-pie" style="margin:0">Sin bajas registradas.</p>}</div>
+      </div>
+    : <div class="eq-vacio"><span class="eq-chip">Pendiente de datos verificados</span><p style="margin:10px 0 0">Las altas y bajas del mercado de {nombre} se publicarán cuando haya una fuente verificada. Mientras tanto, abajo se muestran las cesiones que ya constan en la plantilla.</p></div>}
+  {m && (m.fuente || m.actualizado) && <p class="eq-nota-pie">{m.actualizado ? `Actualizado el ${fechaLarga(m.actualizado)}. ` : ''}{m.fuente}</p>}
+  <p class="eq-nota-pie"><a href="/mercado/">Todos los movimientos de mercado, con rumores y noticias →</a></p>
+
+  {(llegan.length > 0 || salen.length > 0) && (
+    <>
+      <h3>Cesiones</h3>
+      <div class="eq-dos">
+        <div class="eq-card"><h4 class="eq-subtit">Llegan cedidos</h4>
+          {llegan.length > 0
+            ? <ul class="eq-movs">{llegan.map((j) => <li class="eq-mov"><b>{j.nombre}</b><span>{POSICION[j.posicion].una} · {edad(j.nacimiento)} años · cedido por {j.cedidoDe}</span></li>)}</ul>
+            : <p class="eq-nota-pie" style="margin:0">En la plantilla no consta ningún jugador cedido por otro club.</p>}
+        </div>
+        <div class="eq-card"><h4 class="eq-subtit">Cedidos a otros clubes</h4>
+          {salen.length > 0
+            ? <ul class="eq-movs">{salen.map((j) => <li class="eq-mov"><b>{j.nombre}</b><span>{POSICION[j.posicion].una} · {edad(j.nacimiento)} años · cedido en {j.cedidoA}</span></li>)}</ul>
+            : <p class="eq-nota-pie" style="margin:0">Sin cesiones registradas.</p>}
+        </div>
+      </div>
+    </>
+  )}
+</section>

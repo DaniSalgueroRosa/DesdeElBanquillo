@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import TablaClasificacion from '../components/TablaClasificacion.astro';
+import Ejemplo from '../components/Ejemplo.astro';
+import FuenteDatos from '../components/FuenteDatos.astro';
+import { COMPETICIONES, clasificacion } from '../lib/datos';
+---
+<Base titulo="Clasificación" descripcion="Clasificación de LALIGA EA SPORTS y LALIGA HYPERMOTION.">
+  <div class="contenedor pagina">
+    <h1 class="titulo-pagina">Clasificación</h1>
+    <p class="subtitulo"><Ejemplo /></p>
+    <nav class="saltos" aria-label="Competiciones">{COMPETICIONES.map((c) => <a href={`#${c.slug}`}>{c.nombre}</a>)}</nav>
+    {COMPETICIONES.map((c) => (
+      <section class="bloque" id={c.slug}>
+        <h2 class="titulo-seccion">{c.nombre}</h2>
+        <TablaClasificacion filas={clasificacion(c.slug)} completa />
+        <FuenteDatos comp={c.slug} />
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .saltos { display: flex; flex-wrap: wrap; gap: 10px; }
+  .saltos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--borde); border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; }
+</style>

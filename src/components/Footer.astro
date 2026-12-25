@@ -1,0 +1,21 @@
+---
+const anio = new Date().getFullYear();
+---
+<footer class="contenedor pie">
+  <p>Los escudos, nombres y marcas de clubes y competiciones pertenecen a sus respectivos titulares. Desde el banquillo es un proyecto independiente y no está afiliado a LALIGA ni a ningún club.</p>
+  <nav aria-label="Pie de página">
+    <a href="/equipos/">Equipos</a>
+    <a href="/laliga/">LALIGA EA SPORTS</a>
+    <a href="/hypermotion/">LALIGA HYPERMOTION</a>
+    <a href="/mercado/">Movimientos de mercado</a>
+    <a href="/juegos/">Juegos de fútbol</a>
+    <a href="/colabora/">Colabora</a>
+  </nav>
+  <p class="meta">© {anio} Desde el banquillo</p>
+</footer>
+<style>
+  .pie { margin-top: 48px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--borde); font-size: 13px; color: var(--apagado); }
+  .pie p { margin: 0 0 8px; max-width: 760px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  nav a { display: inline-block; padding: 10px 0; text-decoration: none; }
+</style>

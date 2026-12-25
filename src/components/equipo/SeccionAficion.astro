@@ -1,0 +1,28 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+import { fotoValida, srcset, srcMedia } from '../../data/clubes/utils';
+import { equipo } from '../../lib/datos';
+import EscudoLink from '../EscudoLink.astro';
+interface Props { slug: string; ficha: FichaClub }
+const { slug, ficha } = Astro.props;
+const e = equipo(slug);
+const foto = fotoValida(ficha.fotoAficion);
+const rival = ficha.rival ? equipo(ficha.rival) : null;
+---
+<section id="aficion" class="eq-sec" aria-labelledby="t-aficion">
+  <div class="eq-aficion">
+    {foto && <img src={srcMedia(foto)} srcset={srcset(foto)} sizes="(max-width: 1180px) 100vw, 1180px" alt={foto.alt} loading="lazy" decoding="async" />}
+    <div class="eq-aficion__texto">
+      <h2 id="t-aficion">Afición</h2>
+      <p>
+        {ficha.estadio && ficha.ciudad ? <>La afición de {e.nombre} se reúne en el {ficha.estadio.nombre}, en {ficha.ciudad}.</> : <>Espacio para la afición de {e.nombre}.</>}
+        {!foto && ' La fotografía de la afición está pendiente.'}
+      </p>
+      <div class="eq-aficion__acciones">
+        {rival && <EscudoLink slug={rival.slug} tam={34} nombre clase="eq-rival" />}
+        {rival && <span class="eq-chip">Rival histórico</span>}
+        {e.web && <a class="eq-boton" href={e.web} rel="noopener" target="_blank">Web oficial del club<span class="sr"> (se abre en otra pestaña)</span></a>}
+      </div>
+    </div>
+  </div>
+</section>

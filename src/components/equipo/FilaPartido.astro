@@ -1,0 +1,22 @@
+---
+import type { Partido } from '../../lib/datos';
+import { equipo, competicion, hora, tieneMarcador, etiquetaEstado } from '../../lib/datos';
+import { fichaDe } from '../../data/clubes';
+import EscudoLink from '../EscudoLink.astro';
+interface Props { partido: Partido }
+const { partido: p } = Astro.props;
+const l = equipo(p.local), v = equipo(p.visitante);
+const jugado = tieneMarcador(p);
+const estadoTexto = p.estado === 'en-juego' || p.estado === 'descanso' || (p.estado === 'finalizado' && p.provisional) ? etiquetaEstado(p) : null;
+const estadio = p.estadio ?? fichaDe(p.local).estadio?.nombre;
+const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(p.fecha));
+---
+<li class="eq-partido">
+  <a class="eq-partido__ver" href={`/partido/${p.id}/`} aria-label={`Ver el partido ${l.nombre} contra ${v.nombre}`}></a>
+  <span class="eq-partido__fecha"><b>{dia}</b>{hora(p.fecha)}</span>
+  <span class="eq-partido__equipos"><EscudoLink slug={l.slug} tam={24} nombre /><EscudoLink slug={v.slug} tam={24} nombre /></span>
+  {jugado
+    ? <span class="eq-partido__marcador"><span>{p.golesLocal}</span><span>{p.golesVisitante}</span></span>
+    : <span class="eq-partido__hora">{p.estado === 'en-juego' ? 'En juego' : 'VS'}</span>}
+  <span class="eq-partido__meta">{competicion(p.competicion)?.nombre} · {p.jornada}{estadoTexto ? ` · ${estadoTexto}` : ''}{estadio ? ` · ${estadio}` : ''}{p.operador && p.operador.length > 0 ? ` · Dónde ver: ${p.operador.join(', ')}` : ''}</span>
+</li>

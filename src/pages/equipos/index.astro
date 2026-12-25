@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import CuadriculaEquipos from '../../components/CuadriculaEquipos.astro';
+import { COMPETICIONES, equiposDe } from '../../lib/datos';
+---
+<Base titulo="Equipos" descripcion="Los 42 equipos de LALIGA EA SPORTS y LALIGA HYPERMOTION 2026-27.">
+  <div class="contenedor pagina">
+    <h1 class="titulo-pagina">Equipos</h1>
+    <p class="subtitulo">Los 42 clubes de la temporada 2026-27.</p>
+    <form role="search" onsubmit="return false">
+      <label for="q">Buscar equipo</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Por ejemplo: Sevilla" />
+    </form>
+    <div class="filtros" role="group" aria-label="Filtrar por competición">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      {COMPETICIONES.map((c) => <button type="button" data-f={c.slug} aria-pressed="false">{c.nombre}</button>)}
+    </div>
+    <p id="estado" class="meta" aria-live="polite"></p>
+    {COMPETICIONES.map((c) => (
+      <section class="bloque grupo" data-g={c.slug}>
+        <h2 class="titulo-seccion">{c.nombre}</h2>
+        <CuadriculaEquipos equipos={equiposDe(c.slug)} />
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = document.getElementById('q') as HTMLInputElement;
+  const estado = document.getElementById('estado')!;
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
+  let filtro = 'todos';
+  function aplicar() {
+    const t = norm(q.value.trim());
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('.grupo').forEach((g) => {
+      let vis = 0;
+      g.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const ok = (filtro === 'todos' || g.dataset.g === filtro) && norm(li.textContent ?? '').includes(t);
+        li.hidden = !ok; if (ok) vis++;
+      });
+      g.hidden = vis === 0; n += vis;
+    });
+    estado.textContent = n === 0 ? 'Ningún equipo coincide.' : `${n} equipo${n > 1 ? 's' : ''}`;
+  }
+  q.addEventListener('input', aplicar);
+  botones.forEach((b) => b.addEventListener('click', () => { filtro = b.dataset.f!; botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); aplicar(); }));
+  aplicar();
+</script>
+<style>
+  form { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 14px; max-width: 520px; }
+  label { font-size: 14px; color: var(--texto-2); }
+  input { min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid #334155; background: var(--tarjeta); color: var(--texto); font: inherit; font-size: 17px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filtros button { min-height: 44px; padding: 0 18px; border: 1px solid var(--borde); border-radius: 999px; background: transparent; color: var(--texto); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .filtros button[aria-pressed='true'] { background: var(--acento); color: var(--noche); border-color: var(--acento); }
+  [hidden] { display: none !important; }
+</style>

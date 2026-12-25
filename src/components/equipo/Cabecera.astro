@@ -1,0 +1,78 @@
+---
+// Cabecera Premium: foto panorámica del estadio a todo el ancho, barra de navegación sobre la foto
+// y bloque de identidad centrado (escudo, nombre, lema). Sin foto, usa un recurso provisional identificado.
+import type { EstadoFicha, FotoEstadio, FraseClub } from '../../data/clubes/tipos';
+import { srcset } from '../../data/clubes/utils';
+import { COMPETICIONES, competicion as buscaCompeticion } from '../../data/competiciones';
+interface Props { slug: string; nombre: string; competicion: string; frase?: FraseClub; foto: FotoEstadio | null; estadio?: string; estado?: EstadoFicha }
+const { slug, nombre, competicion, frase, foto, estadio, estado } = Astro.props;
+const aviso = estado === 'completa' ? null : estado === 'en-revision' ? 'Ficha en revisión' : 'Ficha en construcción';
+const liga = buscaCompeticion(competicion)!;
+const secciones = [['Noticias', '#noticias'], ['Partidos', '#partidos'], ['Plantilla', '#plantilla'], ['Club', '#club'], ['Afición', '#aficion']];
+const sitio = [['Portada', '/'], ...COMPETICIONES.map((c) => [c.nombre, `/${c.slug}/`]), ['Todos los equipos', '/equipos/'], ['Resultados', '/resultados/'], ['Calendario', '/calendario/'], ['Clasificación', '/clasificacion/']];
+const med = foto ? `/${foto.base}-${foto.anchos[Math.min(1, foto.anchos.length - 1)]}.webp` : '';
+---
+<header class="eq-hero">
+  <div class="eq-hero__fondo">
+  {foto
+    ? <img class="eq-hero__foto" src={med} srcset={srcset(foto)} sizes="100vw" alt={foto.alt} style={foto.foco ? `--foco:${foto.foco}` : undefined} fetchpriority="high" decoding="async" />
+    : <div class="eq-hero__ph" role="img" aria-label={`Fondo provisional: la fotografía del estadio${estadio ? ' ' + estadio : ''} está pendiente`}></div>}
+  <div class="eq-hero__velo"></div>
+  <div class="eq-hero__tinte"></div>
+  </div>
+  {!foto && <span class="eq-hero__prov">Fotografía del estadio pendiente</span>}
+
+  <nav class="eq-nav" aria-label={`Navegación de ${nombre}`}>
+    <a class="eq-nav__liga" href={`/${liga.slug}/`} aria-label={`${liga.nombre}: clasificación y equipos`}><img src={liga.logo} height="22" alt={liga.nombre} /></a>
+    <div class="eq-nav__links">
+      {secciones.map(([t, h], i) => <a href={h} class={i === 0 ? 'activo' : undefined} data-sec={h.slice(1)}>{t}</a>)}
+    </div>
+    <div class="eq-nav__acciones">
+      <a class="eq-icono" href="/buscar/" aria-label="Buscar equipos">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </a>
+      <details class="eq-menu">
+        <summary class="eq-icono" aria-label="Abrir menú">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </summary>
+        <div class="eq-menu__panel">
+          <p>En esta página</p>
+          {secciones.map(([t, h]) => <a class="eq-solo-movil" href={h}>{t}</a>)}
+          <a href="#temporada">Temporada 2026/27</a><a href="#equipaciones">Equipaciones</a><a href="#palmares">Palmarés</a><a href="#goleadores">Goleadores históricos</a><a href="#records">Récords</a>
+          <p>Desde el banquillo</p>
+          {sitio.map(([t, h], i) => <a class={i === 0 ? 'eq-sitio' : undefined} href={h}>{t}</a>)}
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <div class="eq-ident">
+    <img class="eq-ident__escudo" src={`/escudos/${slug}.png`} width="164" height="164" alt={`Escudo de ${nombre}`} />
+    <div class="eq-nombre"><span class="eq-linea" aria-hidden="true"></span><h1>{nombre}</h1><span class="eq-linea" aria-hidden="true"></span></div>
+    {frase
+      ? <figure class="eq-frase"><blockquote>«{frase.texto}»</blockquote><figcaption>{frase.fuente}</figcaption></figure>
+      : <p class="eq-lema"><span>{liga.nombre}</span><b aria-hidden="true">·</b><span>Temporada 2026-27</span></p>}
+    {aviso && <p class="eq-estado"><span aria-hidden="true"></span>{aviso}</p>}
+  </div>
+</header>
+<script>
+  // Resalta en la barra la sección que se está viendo.
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.eq-nav__links a[data-sec]')];
+  const vistas = new Map<string, boolean>();
+  const marcar = () => {
+    const actual = enlaces.find((a) => vistas.get(a.dataset.sec!)) ?? (window.scrollY < 400 ? enlaces[0] : undefined);
+    enlaces.forEach((a) => a.classList.toggle('activo', a === actual));
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { es.forEach((e) => vistas.set(e.target.id, e.isIntersecting)); marcar(); }, { rootMargin: '-35% 0px -55% 0px' });
+    enlaces.forEach((a) => { const el = document.getElementById(a.dataset.sec!); if (el) io.observe(el); });
+    window.addEventListener('scroll', marcar, { passive: true });
+  }
+  // Cierra el menú desplegable al elegir un enlace o al pulsar fuera.
+  const menu = document.querySelector<HTMLDetailsElement>('.eq-menu');
+  if (menu) {
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.open = false; });
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  }
+</script>

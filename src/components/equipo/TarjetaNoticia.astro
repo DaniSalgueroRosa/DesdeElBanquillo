@@ -1,0 +1,41 @@
+---
+// Tarjeta editorial de noticia. Sin `noticia`, pinta una tarjeta provisional claramente identificada.
+import type { Noticia } from '../../data/clubes/tipos';
+import { urlFoto } from '../../data/clubes/utils';
+import { fechaCorta } from '../../lib/datos';
+interface Props { noticia?: Noticia; slug: string; nombre: string }
+const { noticia: n, slug, nombre } = Astro.props;
+const TIPOS: Record<string, string> = { noticia: 'Noticia', fichaje: 'Fichaje confirmado', rumor: 'Rumor', lesion: 'Lesión', declaraciones: 'Declaraciones', cronica: 'Crónica', analisis: 'Análisis', institucional: 'Club' };
+const img = n?.imagen ? urlFoto(n.imagen) : null;
+---
+<li class="eq-nota">
+  <div class="eq-nota__foto">
+    {img
+      ? <img src={img} alt="" loading="lazy" decoding="async" width="640" height="400" />
+      : <div class="eq-nota__ph" aria-hidden="true"><img src={`/escudos/${slug}.png`} alt="" width="120" height="120" loading="lazy" /></div>}
+    {n
+      ? <span class:list={['eq-nota__etq', n.tipo === 'rumor' && 'eq-nota__etq--rumor']}>{TIPOS[n.tipo]}</span>
+      : <span class="eq-nota__etq eq-nota__etq--prov">Provisional</span>}
+  </div>
+  <div class="eq-nota__cuerpo">
+    {n
+      ? <h3>{n.url ? <a href={n.url}>{n.titulo}</a> : n.titulo}</h3>
+      : <h3>Aquí aparecerá la próxima noticia del {nombre}</h3>}
+    <span class="eq-hora">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      {n ? <time datetime={n.fecha} data-rel>{fechaCorta(n.fecha)}</time> : <span>Sin publicar</span>}
+    </span>
+  </div>
+</li>
+
+<script>
+  // «Hace 2 horas»: la hora relativa se calcula en el navegador para que no se quede obsoleta; sin JavaScript se ve la fecha.
+  const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'always' });
+  document.querySelectorAll<HTMLTimeElement>('time[data-rel]').forEach((t) => {
+    const seg = (Date.now() - new Date(t.dateTime).getTime()) / 1000;
+    if (!Number.isFinite(seg) || seg < 0 || seg > 7 * 86400) return;
+    const [v, u]: [number, Intl.RelativeTimeFormatUnit] = seg < 3600 ? [-Math.max(1, Math.round(seg / 60)), 'minute'] : seg < 86400 ? [-Math.round(seg / 3600), 'hour'] : [-Math.round(seg / 86400), 'day'];
+    const txt = rtf.format(v, u);
+    t.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+  });
+</script>

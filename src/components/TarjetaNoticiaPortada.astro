@@ -1,0 +1,35 @@
+---
+// Tarjeta de noticia de la portada. Toda la tarjeta lleva a la fuente (enlace externo); los escudos llevan a la página del club.
+import type { NoticiaPortada } from '../data/noticias-portada';
+import EscudoLink from './EscudoLink.astro';
+interface Props { noticia: NoticiaPortada; grande?: boolean }
+const { noticia: n, grande = false } = Astro.props;
+const fecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }).format(new Date(`${n.fecha}T12:00:00+01:00`));
+---
+<article class:list={['tarjeta', 'noti', { grande }]}>
+  <div class="cab">
+    <span class="etiqueta">{n.categoria}</span>
+    <time class="meta" datetime={n.fecha}>{fecha}</time>
+  </div>
+  <h3 class="tit">{n.titulo}</h3>
+  <p class="res">{n.resumen}</p>
+  {n.nota && <p class="nota">{n.nota}</p>}
+  <div class="pie">
+    <span class="clubes">{(n.equipos ?? []).map((s) => <EscudoLink slug={s} tam={24} />)}</span>
+    <a class="leer" href={n.fuente.url} target="_blank" rel="noopener noreferrer" aria-label={`Leer en ${n.fuente.nombre}: ${n.titulo} (se abre en otra pestaña)`}>Leer en {n.fuente.nombre} <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<style>
+  .noti { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; height: 100%; transition: border-color .2s, transform .2s; }
+  .noti:hover, .noti:focus-within { border-color: var(--acento); transform: translateY(-2px); }
+  .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tit { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 600; }
+  .grande .tit { font-family: var(--marca); font-weight: 400; font-size: clamp(30px, 4vw, 40px); line-height: 1.02; letter-spacing: .02em; }
+  .res { margin: 0; font-size: 15px; color: var(--texto-2); }
+  .grande .res { font-size: 16px; }
+  .nota { margin: 0; font-size: 13px; font-style: italic; color: var(--apagado); }
+  .pie { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .clubes { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  .leer { font-size: 14px; font-weight: 600; color: var(--acento); text-decoration: none; }
+  .leer::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+</style>

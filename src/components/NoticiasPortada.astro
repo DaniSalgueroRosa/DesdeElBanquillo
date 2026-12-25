@@ -1,0 +1,55 @@
+---
+// Bloque de noticias de la portada (sin noticias muestra un aviso de «vacío»): «Noticias recientes» (las 3 últimas) y «Más noticias» (2 visibles + «Leer más» que despliega el resto).
+// Datos en src/data/noticias-portada.ts. El desplegable es un <details>, así que funciona sin JavaScript.
+import { NOTICIAS_PORTADA, ACTUALIZADO_NOTICIAS } from '../data/noticias-portada';
+import TarjetaNoticiaPortada from './TarjetaNoticiaPortada.astro';
+const orden = [...NOTICIAS_PORTADA].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const recientes = orden.slice(0, 3);
+const siguientes = orden.slice(3, 5);
+const resto = orden.slice(5);
+const act = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }).format(new Date(`${ACTUALIZADO_NOTICIAS}T12:00:00+01:00`));
+---
+<section class="contenedor bloque noticias" aria-labelledby="t-recientes">
+  <div class="cabeza-bloque"><h2 id="t-recientes" class="titulo-seccion">Noticias recientes</h2>{orden.length > 0 && <span class="meta">Actualizado el {act}</span>}</div>
+  {orden.length === 0 && <p class="vacio">Las noticias aparecerán aquí.</p>}
+  <div class="malla">
+    {recientes.map((n, i) => <div><TarjetaNoticiaPortada noticia={n} grande={i === 0} /></div>)}
+  </div>
+
+  {(siguientes.length > 0 || resto.length > 0) && (
+    <>
+      <div class="cabeza-bloque sep"><h2 class="titulo-seccion">Más noticias</h2></div>
+      <div class="malla malla-2">
+        {siguientes.map((n) => <TarjetaNoticiaPortada noticia={n} />)}
+      </div>
+      {resto.length > 0 && (
+        <details class="mas">
+          <summary class="boton"><span class="cerrado">Leer más noticias</span><span class="abierto">Ver menos</span></summary>
+          <div class="malla malla-2 extra">
+            {resto.map((n) => <TarjetaNoticiaPortada noticia={n} />)}
+          </div>
+        </details>
+      )}
+    </>
+  )}
+  {orden.length > 0 && <p class="aviso meta">Selección propia de Desde el banquillo: cada resumen está redactado con palabras propias y enlaza a la fuente original, que se abre en otra pestaña.</p>}
+</section>
+<style>
+  .noticias .cabeza-bloque { flex-wrap: wrap; row-gap: 2px; }
+  .noticias .titulo-seccion { margin-bottom: 8px; }
+  .malla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 4px; }
+  .malla > * { animation: entrar .7s ease both; }
+  .malla-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+  @media (min-width: 900px) {
+    .malla:not(.malla-2) { grid-template-columns: 1.4fr 1fr 1fr; }
+  }
+  .sep { margin-top: 36px; }
+  .mas { margin-top: 16px; }
+  .mas > summary { list-style: none; cursor: pointer; user-select: none; }
+  .mas > summary::-webkit-details-marker { display: none; }
+  .mas .abierto { display: none; }
+  .mas[open] .abierto { display: inline; }
+  .mas[open] .cerrado { display: none; }
+  .extra { margin-top: 16px; }
+  .aviso { margin: 20px 0 0; max-width: 70ch; }
+</style>

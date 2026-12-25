@@ -1,0 +1,40 @@
+---
+import type { Fila } from '../lib/datos';
+import { equipo } from '../lib/datos';
+import Escudo from './Escudo.astro';
+interface Props { filas: Fila[]; completa?: boolean; titulo?: string }
+const { filas, completa = false, titulo } = Astro.props;
+---
+<div class="tarjeta caja">
+  <table>
+    {titulo && <caption>{titulo}</caption>}
+    <thead>
+      <tr>
+        <th scope="col">#</th><th scope="col">Equipo</th><th scope="col">PJ</th>
+        {completa && <><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th></>}
+        <th scope="col">Pts</th>
+      </tr>
+    </thead>
+    <tbody>
+      {filas.map((f) => (
+        <tr>
+          <td class="pos">{f.pos}</td>
+          <td><a class="eq" href={`/equipos/${f.slug}/`}><Escudo slug={f.slug} tam={22} />{equipo(f.slug).nombre}</a></td>
+          <td>{f.pj}</td>
+          {completa && <><td>{f.g}</td><td>{f.e}</td><td>{f.p}</td><td>{f.gf}</td><td>{f.gc}</td></>}
+          <td class="pts">{f.pts}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .caja { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  caption { text-align: left; padding: 12px 12px 4px; font-family: var(--marca); font-size: 22px; letter-spacing: .03em; }
+  th, td { padding: 9px 12px; text-align: left; border-top: 1px solid var(--borde); white-space: nowrap; }
+  thead th { border-top: 0; color: var(--apagado); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .pos { color: var(--apagado); width: 32px; }
+  .pts { font-weight: 700; color: var(--acento); }
+  .eq { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 28px; }
+</style>

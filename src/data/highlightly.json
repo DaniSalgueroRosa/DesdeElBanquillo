@@ -1,0 +1,20 @@
+{
+  "_nota": "Resúmenes en vídeo de Highlightly (highlightly.net). Solo enlaces e inserciones oficiales; no se guardan miniaturas. Generado con npm run highlightly.",
+  "actualizado": "2026-12-25T12:32:04.990Z",
+  "plan": "BASIC",
+  "ligas": {
+    "laliga": {
+      "leagueId": 119924,
+      "temporada": 2026,
+      "partidosEnApi": 330,
+      "resumenes": 0
+    },
+    "hypermotion": {
+      "leagueId": 120775,
+      "temporada": 2026,
+      "partidosEnApi": 396,
+      "resumenes": 0
+    }
+  },
+  "resumenes": []
+}

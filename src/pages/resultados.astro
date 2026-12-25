@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PartidoFila from '../components/PartidoFila.astro';
+import { COMPETICIONES, resultados } from '../lib/datos';
+---
+<Base titulo="Resultados" descripcion="Últimos resultados de LALIGA EA SPORTS y LALIGA HYPERMOTION.">
+  <div class="contenedor pagina">
+    <h1 class="titulo-pagina">Resultados</h1>
+    <p class="subtitulo">Los marcadores de cada jornada, por competición.</p>
+    {COMPETICIONES.map((c) => {
+      const lista = resultados(c.slug);
+      return (
+        <section class="bloque">
+          <h2 class="titulo-seccion"><a href={`/${c.slug}/`}>{c.nombre}</a></h2>
+          {lista.length === 0
+            ? <p class="vacio">Todavía no hay resultados.</p>
+            : <ul class="filas">{lista.map((p) => <li><PartidoFila partido={p} comp={false} /></li>)}</ul>}
+        </section>
+      );
+    })}
+  </div>
+</Base>
+<style>.titulo-seccion a { text-decoration: none;  }</style>

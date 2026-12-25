@@ -1,0 +1,34 @@
+---
+// «Mi equipo»: guarda el club favorito en este navegador (localStorage). La portada lo recuerda y enlaza a su página.
+interface Props { slug: string; nombre: string }
+const { slug, nombre } = Astro.props;
+---
+<div class="eq-herr">
+  <button type="button" class="eq-mi" id="eq-mi" data-slug={slug} data-nombre={nombre} aria-pressed="false">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg>
+    <span>Mi equipo</span>
+  </button>
+  <span class="eq-herr__nota" id="eq-mi-nota">Márcalo y la portada te llevará a su página. Se guarda solo en este navegador.</span>
+</div>
+<script>
+  const KEY = 'deb:mi-equipo';
+  const boton = document.getElementById('eq-mi') as HTMLButtonElement | null;
+  const nota = document.getElementById('eq-mi-nota');
+  const leer = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const escribir = (v: string | null) => { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); return true; } catch { return false; } };
+  if (boton) {
+    const slug = boton.dataset.slug!;
+    const pintar = () => {
+      const es = leer() === slug;
+      boton.setAttribute('aria-pressed', String(es));
+      if (nota) nota.textContent = es ? 'Guardado: la portada te llevará a la página de este equipo.' : 'Márcalo y la portada te llevará a su página. Se guarda solo en este navegador.';
+    };
+    pintar();
+    boton.addEventListener('click', () => {
+      const es = leer() === slug;
+      const ok = escribir(es ? null : slug);
+      pintar();
+      if (!ok && nota) nota.textContent = 'Tu navegador no permite guardar esta preferencia.';
+    });
+  }
+</script>

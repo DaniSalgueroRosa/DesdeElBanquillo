@@ -1,0 +1,51 @@
+---
+// Franja «Tu equipo» de la portada: si la persona marcó un club con el botón «Mi equipo» de su página,
+// se lo recuerda aquí (solo en este navegador, con localStorage). Sin club marcado, no se muestra nada.
+import { EQUIPOS, competicion } from '../lib/datos';
+const mapa = Object.fromEntries(EQUIPOS.map((e) => [e.slug, { n: e.nombre, c: competicion(e.competicion)?.nombre ?? '' }]));
+---
+<section class="contenedor bloque mi-equipo" id="mi-equipo" aria-label="Tu equipo" hidden>
+  <div class="tarjeta mi-equipo__caja">
+    <img class="mi-equipo__escudo" id="mi-equipo-escudo" src="" alt="" width="56" height="56" />
+    <div class="mi-equipo__texto">
+      <span class="etiqueta">Tu equipo</span>
+      <strong id="mi-equipo-nombre"></strong>
+      <span class="meta" id="mi-equipo-comp"></span>
+    </div>
+    <div class="mi-equipo__acciones">
+      <a class="boton" id="mi-equipo-enlace" href="/equipos/">Ir a su página</a>
+      <button type="button" class="mi-equipo__quitar" id="mi-equipo-quitar">Quitar</button>
+    </div>
+  </div>
+  <script type="application/json" id="mi-equipo-datos" set:html={JSON.stringify(mapa)}></script>
+</section>
+<script>
+  const KEY = 'deb:mi-equipo';
+  const seccion = document.getElementById('mi-equipo');
+  const datos: Record<string, { n: string; c: string }> = JSON.parse(document.getElementById('mi-equipo-datos')?.textContent ?? '{}');
+  let slug: string | null = null;
+  try { slug = localStorage.getItem(KEY); } catch { slug = null; }
+  if (seccion && slug && datos[slug]) {
+    const d = datos[slug];
+    (document.getElementById('mi-equipo-escudo') as HTMLImageElement).src = `/escudos/${slug}.png`;
+    (document.getElementById('mi-equipo-escudo') as HTMLImageElement).alt = `Escudo de ${d.n}`;
+    document.getElementById('mi-equipo-nombre')!.textContent = d.n;
+    document.getElementById('mi-equipo-comp')!.textContent = d.c;
+    (document.getElementById('mi-equipo-enlace') as HTMLAnchorElement).href = `/equipos/${slug}/`;
+    seccion.hidden = false;
+    document.getElementById('mi-equipo-quitar')?.addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch { /* sin almacenamiento: no hay nada que quitar */ }
+      seccion.hidden = true;
+    });
+  }
+</script>
+<style>
+  .mi-equipo[hidden] { display: none; }
+  .mi-equipo__caja { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 16px 20px; animation: entrar .6s ease both; }
+  .mi-equipo__escudo { flex: none; object-fit: contain; }
+  .mi-equipo__texto { display: flex; flex-direction: column; flex: 1 1 200px; min-width: 0; }
+  .mi-equipo__texto strong { font-family: var(--marca); font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: .03em; }
+  .mi-equipo__acciones { display: flex; align-items: center; gap: 14px; }
+  .mi-equipo__quitar { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--apagado); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+  .mi-equipo__quitar:hover { color: var(--texto); }
+</style>

@@ -1,0 +1,32 @@
+---
+import type { Partido } from '../lib/datos';
+import { equipo, competicion, fechaCorta, tieneMarcador, enCurso, etiquetaEstado, notaEstado } from '../lib/datos';
+import Escudo from './Escudo.astro';
+interface Props { partido: Partido }
+const { partido: p } = Astro.props;
+const jugado = tieneMarcador(p);
+const nota = notaEstado(p);
+const l = equipo(p.local), v = equipo(p.visitante);
+---
+<div class="marcador-bloque">
+  <div class="etiqueta en-vivo">
+    {enCurso(p) && <span class="punto" aria-hidden="true"></span>}
+    {competicion(p.competicion)?.nombre} · {p.jornada}
+  </div>
+  <div class="marcador" role="group" aria-label={jugado ? `${l.nombre} ${p.golesLocal}, ${v.nombre} ${p.golesVisitante}` : `${l.nombre} contra ${v.nombre}`}>
+    <a class="equipo" href={`/equipos/${l.slug}/`}><Escudo slug={l.slug} tam={72} />{l.nombre}</a>
+    <span class="goles">{jugado ? `${p.golesLocal} – ${p.golesVisitante}` : 'VS'}</span>
+    <a class="equipo" href={`/equipos/${v.slug}/`}><Escudo slug={v.slug} tam={72} />{v.nombre}</a>
+  </div>
+  <div class="meta">{fechaCorta(p.fecha)} · {etiquetaEstado(p)}</div>
+  {nota && <p class="nota-estado">{nota}</p>}
+</div>
+<style>
+  .marcador-bloque { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .en-vivo { display: flex; align-items: center; gap: 8px; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); animation: parpadeo 1.4s ease-in-out infinite; }
+  .marcador { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px clamp(20px, 5vw, 64px); font-family: var(--marca); animation: aparecer .9s .15s ease both; }
+  .equipo { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 150px; font-size: 30px; letter-spacing: .03em; text-decoration: none; }
+  .nota-estado { margin: 0; max-width: 46ch; font-size: 13px; line-height: 1.5; color: var(--apagado); }
+  .goles { font-size: clamp(64px, 10vw, 112px); line-height: 1; letter-spacing: .04em; color: var(--texto-2); }
+</style>

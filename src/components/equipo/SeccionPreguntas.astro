@@ -1,0 +1,25 @@
+---
+// Preguntas frecuentes con marcado FAQPage (JSON-LD). Las respuestas se componen solo con datos que ya muestra la página.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { equipo, competicion } from '../../lib/datos';
+import { preguntasDe } from '../../lib/derivados';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { slug, nombre, ficha } = Astro.props;
+const e = equipo(slug);
+const rival = ficha.rival ? equipo(ficha.rival).nombre : undefined;
+const preguntas = preguntasDe(ficha, nombre, competicion(e.competicion)!.nombre, rival);
+const esquema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })),
+};
+---
+<section id="preguntas" class="eq-sec" aria-labelledby="t-preguntas">
+  <div class="eq-sec__cab"><div><h2 id="t-preguntas">Preguntas frecuentes</h2><p class="eq-sec__sub">Lo que más se pregunta sobre {nombre}, contestado con los datos de esta página.</p></div></div>
+  <div class="eq-faq">
+    {preguntas.map((p) => (
+      <details class="eq-faq__p"><summary>{p.q}</summary><p>{p.a}</p></details>
+    ))}
+  </div>
+  {preguntas.length >= 3 && <script type="application/ld+json" set:html={JSON.stringify(esquema)}></script>}
+</section>

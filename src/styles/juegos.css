@@ -1,0 +1,108 @@
+/* Juegos de fútbol (/juegos/). Global porque el HTML lo crea JavaScript; todas las clases llevan el prefijo jg-. */
+.jg-caja { max-width: 760px; margin: 0 auto 40px; padding: clamp(18px, 3vw, 28px); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; }
+.jg-caja:focus { outline: none; }
+.jg-reglas { max-width: 760px; margin: 0 auto 24px; color: var(--texto-2); }
+.jg-reglas ul { margin: 6px 0 0; padding-left: 20px; }
+.jg-nota { max-width: 760px; margin: 0 auto 40px; font-size: 13px; color: var(--apagado); }
+.jg-nota a { color: var(--acento); }
+.jg-sin-js { max-width: 760px; margin: 0 auto 24px; }
+.con-js-juego .jg-sin-js { display: none; }
+.jg-sub { font-family: var(--marca); font-weight: 400; font-size: 26px; letter-spacing: .04em; margin: 22px 0 6px; }
+.jg-txt { margin: 0 0 14px; color: var(--texto-2); }
+.jg-r { margin: 0 0 10px; color: var(--texto-2); font-size: 14px; }
+.jg-r strong { color: var(--acento); }
+.jg-prog { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--acento); }
+.jg-barra { height: 4px; background: var(--borde); border-radius: 4px; margin-bottom: 18px; overflow: hidden; }
+.jg-barra span { display: block; height: 100%; background: var(--acento); transition: width .3s; }
+.jg-q { font-family: var(--cuerpo); font-weight: 600; font-size: clamp(20px, 3vw, 26px); line-height: 1.25; margin: 0 0 18px; }
+.jg-ops { display: grid; gap: 10px; margin-bottom: 14px; }
+.jg-ops--2 { grid-template-columns: 1fr 1fr; }
+.jg-op { min-height: 52px; padding: 10px 16px; text-align: left; font: inherit; font-weight: 500; color: var(--texto); background: var(--noche); border: 1px solid #334155; border-radius: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+.jg-op:hover:not(:disabled) { border-color: var(--acento); }
+.jg-op:disabled { cursor: default; color: var(--texto-2); }
+.jg-op.jg-ok { border-color: #22c55e; background: #052e16; color: #dcfce7; }
+.jg-op.jg-ko { border-color: #ef4444; background: #450a0a; color: #fee2e2; }
+.jg-ops--2 .jg-op { text-align: center; font-weight: 600; font-size: 17px; }
+.jg-resp { min-height: 8px; }
+.jg-fb { margin: 0 0 14px; padding: 12px 14px; border-radius: 8px; font-size: 15px; }
+.jg-fb--ok { background: #052e16; border: 1px solid #166534; color: #dcfce7; }
+.jg-fb--ko { color: #fca5a5; padding: 0; margin: 8px 0; min-height: 1.4em; font-size: 14px; }
+.jg-resp .jg-fb--ko { background: #450a0a; border: 1px solid #7f1d1d; padding: 12px 14px; color: #fee2e2; font-size: 15px; }
+.jg-btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; margin: 4px 10px 4px 0; }
+.jg-btn--sec { background: transparent; color: var(--texto); border: 1px solid #475569; }
+.jg-btn--sec:hover { color: var(--texto); border-color: var(--acento); filter: none; }
+.jg-btn:focus-visible, .jg-op:focus-visible, .jg-link:focus-visible, .jg-modo:focus-visible, .jg-in:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.jg-link { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; color: var(--acento); text-decoration: underline; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.jg-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.jg-chip { position: relative; }
+.jg-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+.jg-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #334155; background: var(--noche); font-size: 14px; font-weight: 600; color: var(--texto-2); }
+.jg-chip input:checked + span { background: var(--acento); color: var(--noche); border-color: var(--acento); }
+.jg-chip input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+.jg-puntos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.jg-p { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; }
+.jg-p--ok { background: #166534; color: #dcfce7; }
+.jg-p--ko { background: #7f1d1d; color: #fee2e2; }
+.jg-copia { font-size: 14px; padding: 10px 12px; background: var(--noche); border: 1px dashed #475569; border-radius: 8px; user-select: all; }
+.jg-escudo { flex: none; object-fit: contain; }
+/* Más o menos */
+.jg-modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.jg-modo { display: flex; flex-direction: column; gap: 4px; padding: 16px; text-align: left; font: inherit; color: var(--texto); background: var(--noche); border: 1px solid #334155; border-radius: 10px; cursor: pointer; }
+.jg-modo:hover { border-color: var(--acento); }
+.jg-modo strong { font-size: 17px; }
+.jg-modo span { font-size: 13px; color: var(--apagado); }
+.jg-par { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; margin-bottom: 18px; }
+.jg-duelo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 8px; text-align: center; background: var(--noche); border: 1px solid #334155; border-radius: 10px; min-width: 0; }
+.jg-duelo--ok { border-color: #22c55e; }
+.jg-duelo--ko { border-color: #ef4444; }
+.jg-dn { font-size: 16px; overflow-wrap: anywhere; }
+.jg-dx { font-size: 12px; color: var(--apagado); overflow-wrap: anywhere; }
+.jg-dv { font-family: var(--marca); font-size: 30px; letter-spacing: .03em; color: var(--acento); line-height: 1.1; }
+.jg-vs { align-self: center; font-family: var(--marca); font-size: 22px; color: var(--apagado); }
+/* Adivina */
+.jg-pistas { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.jg-pistas li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; background: var(--noche); border: 1px solid var(--borde); border-left: 3px solid var(--acento); border-radius: 6px; }
+.jg-pistas li:last-child { animation: entrar .4s ease both; }
+.jg-pt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--apagado); }
+.jg-pistas strong { font-size: 18px; }
+.jg-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.jg-in { flex: 1 1 220px; min-height: 48px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--texto); background: var(--noche); border: 1px solid #475569; border-radius: 999px; }
+.jg-final { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; }
+.jg-final .jg-q { margin-bottom: 6px; }
+.jg-final .jg-txt { margin-bottom: 6px; }
+/* Portada de /juegos/ */
+.jg-malla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-bottom: 32px; }
+.jg-tarjeta { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px; text-decoration: none; color: var(--texto); transition: border-color .2s, transform .2s; animation: entrar .6s ease both; }
+.jg-tarjeta:hover, .jg-tarjeta:focus-visible { border-color: var(--acento); transform: translateY(-2px); color: var(--texto); }
+.jg-tarjeta h2 { font-family: var(--marca); font-weight: 400; font-size: 32px; letter-spacing: .03em; line-height: 1; margin: 0; }
+.jg-tarjeta p { margin: 0; color: var(--texto-2); font-size: 15px; }
+.jg-tarjeta .enlace-mas { margin-top: auto; padding-top: 8px; }
+@media (max-width: 520px) { .jg-par { grid-template-columns: 1fr; } .jg-vs { display: none; } .jg-ops--2 { grid-template-columns: 1fr; } .jg-final { flex-direction: column; align-items: flex-start; } }
+.jg-solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Quiz por club y listados de clubes */
+.jg-cab-club { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+.jg-cab-club .titulo-pagina { margin: 0; }
+.jg-cab-club img { height: 72px; width: auto; max-width: 72px; }
+.jg-tecla { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; margin-right: 12px; border-radius: 6px; border: 1px solid #475569; font-size: 13px; font-weight: 700; color: var(--texto-2); }
+.jg-op.jg-ok .jg-tecla { border-color: #22c55e; color: #dcfce7; }
+.jg-op.jg-ko .jg-tecla { border-color: #ef4444; color: #fee2e2; }
+.jg-cats-res { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.jg-cats-res li { padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; background: var(--noche); font-size: 14px; color: var(--texto-2); }
+.jg-cats-res li strong { color: var(--texto); }
+.jg-repaso { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.jg-repaso li { padding: 12px 14px; background: var(--noche); border: 1px solid var(--borde); border-left: 3px solid #ef4444; border-radius: 6px; font-size: 15px; }
+.jg-repaso b { display: block; margin-bottom: 4px; }
+.jg-repaso span { color: var(--texto-2); }
+.jg-nuevo { color: var(--acento); font-weight: 700; }
+.jg-extra { max-width: 1120px; margin: 0 auto 40px; }
+.jg-extra h2 { margin-top: 0; }
+.jg-extra h3 { margin: 24px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); }
+.jg-extra > p { max-width: 78ch; color: var(--texto-2); }
+.jg-clubes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.jg-club-enlace { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; text-decoration: none; color: var(--texto); transition: border-color .15s, transform .15s; }
+.jg-club-enlace:hover, .jg-club-enlace:focus-visible { border-color: var(--acento); transform: translateY(-1px); color: var(--texto); }
+.jg-club-enlace span { display: flex; flex-direction: column; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.jg-club-enlace small { font-weight: 400; font-size: 12px; color: var(--apagado); }
+.jg-cats-info { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.jg-cats-info li { padding: 4px 12px; border-radius: 999px; border: 1px dashed #475569; font-size: 13px; color: var(--texto-2); }

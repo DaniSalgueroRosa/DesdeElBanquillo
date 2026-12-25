@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Colabora" descripcion="Desde el banquillo busca periodistas en formación para escribir sobre fútbol.">
+  <section class="contenedor pagina texto">
+    <p class="etiqueta">Colabora</p>
+    <h1 class="titulo-pagina">Buscamos periodistas en formación</h1>
+    <p class="subtitulo">Desde el banquillo está en desarrollo y queremos construirlo con gente que empieza en el periodismo deportivo.</p>
+
+    <h2 class="titulo-seccion">A quién buscamos</h2>
+    <ul>
+      <li>Estudiantes o recién titulados en Periodismo, Comunicación o similares.</li>
+      <li>Gente a la que le guste el fútbol y quiera practicar con crónicas, previas y columnas.</li>
+      <li>Personas que citen sus fuentes y comprueben los datos antes de publicar.</li>
+    </ul>
+
+    <h2 class="titulo-seccion">Cómo trabajamos</h2>
+    <p>Las piezas llevan la firma de quien las escribe, citan sus fuentes y se revisan antes de publicarse.</p>
+
+    <h2 class="titulo-seccion">Cómo escribirnos</h2>
+    <p>Cuéntanos quién eres y qué te gustaría escribir, con algún ejemplo si lo tienes. Escríbenos a <strong>@diariodesdeelbanquillo</strong>.</p>
+  </section>
+</Base>
+<style>
+  .texto { max-width: 760px; }
+  .texto ul { padding-left: 20px; }
+  .texto li { padding: 4px 0; }
+  .texto h2 { margin-top: 32px; }
+  .texto p { color: var(--texto-2); line-height: 1.7; }
+</style>

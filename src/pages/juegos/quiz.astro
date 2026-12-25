@@ -1,0 +1,37 @@
+---
+import JuegoPagina from '../../components/JuegoPagina.astro';
+import Escudo from '../../components/Escudo.astro';
+import { preguntasQuiz, CATEGORIAS_QUIZ } from '../../lib/juegos';
+import { clubesConQuiz } from '../../lib/quizClub';
+import { COMPETICIONES, equipo } from '../../lib/datos';
+const preguntas = preguntasQuiz();
+const porComp = COMPETICIONES.map((c) => ({ c, clubes: clubesConQuiz().filter((q) => equipo(q.slug).competicion === c.slug) })).filter((g) => g.clubes.length);
+---
+<JuegoPagina
+  titulo="Quiz de fútbol español"
+  descripcion="Quiz con preguntas sobre los clubes de LALIGA EA SPORTS y LALIGA HYPERMOTION: estadios, ciudades, fundación, apodos, entrenadores, goleadores y más."
+  subtitulo={`${preguntas.length} preguntas sobre los 42 clubes de Primera y Segunda, con reto diario.`}
+  script="quiz"
+  datos={preguntas}
+  datosCats={CATEGORIAS_QUIZ}
+  reglas={[
+    'Cada partida tiene 10 preguntas de opción múltiple con cuatro respuestas.',
+    'El reto diario es igual para todos durante el día (hora de España); la partida libre te deja elegir categorías.',
+    'Al responder verás la explicación con el dato de la ficha del club.',
+  ]}
+>
+  <section id="clubes" aria-labelledby="t-clubes">
+    <h2 id="t-clubes" class="titulo-seccion">Quiz por club</h2>
+    <p>Preguntas propias de cada club —historia, estadio, palmarés, goleadores y plantilla—, sacadas de su ficha. Elige el tuyo.</p>
+    {porComp.map((g) => (
+      <>
+        <h3>{g.c.nombre}</h3>
+        <ul class="jg-clubes">
+          {g.clubes.map((q) => (
+            <li><a class="jg-club-enlace" href={`/juegos/quiz/${q.slug}/`}><Escudo slug={q.slug} tam={32} /><span>{q.nombre}<small>{q.preguntas.length} preguntas</small></span></a></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+</JuegoPagina>

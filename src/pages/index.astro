@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Marcador from '../components/Marcador.astro';
+import PartidoFila from '../components/PartidoFila.astro';
+import TablaClasificacion from '../components/TablaClasificacion.astro';
+import CuadriculaEquipos from '../components/CuadriculaEquipos.astro';
+import Ejemplo from '../components/Ejemplo.astro';
+import FuenteDatos from '../components/FuenteDatos.astro';
+import Anuncio from '../components/Anuncio.astro';
+import NoticiasPortada from '../components/NoticiasPortada.astro';
+import MiEquipo from '../components/MiEquipo.astro';
+import { COMPETICIONES, destacado, proximos, resultados, clasificacion, equiposDe } from '../lib/datos';
+const d = destacado();
+const res = resultados().slice(0, 6);
+---
+<Base>
+  {d && (
+    <section class="contenedor hero">
+      <Marcador partido={d} />
+      <a class="boton" href={`/partido/${d.id}/`}>Ver el partido</a>
+    </section>
+  )}
+
+  <MiEquipo />
+
+  <NoticiasPortada />
+
+  <section class="contenedor bloque entradas" aria-label="Competiciones">
+    {COMPETICIONES.map((c) => (
+      <a class="tarjeta entrada" href={`/${c.slug}/`}>
+        <span class="placa"><img src={c.logo} alt={c.nombre} height="44" /></span>
+        <span class="lema">{c.lema} · {c.plazas} equipos</span>
+        <span class="enlace-mas">Clasificación, partidos y equipos →</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="contenedor bloque entradas" aria-label="Mercado y juegos">
+    <a class="tarjeta entrada" href="/mercado/">
+      <span class="etiqueta">Mercado</span>
+      <span class="titulo-entrada">Movimientos de mercado</span>
+      <span class="lema">Rumores atribuidos, fichajes por club y noticias del mercado. El de invierno abre el 2 de enero.</span>
+      <span class="enlace-mas">Rumores · Fichajes · Noticias →</span>
+    </a>
+    <a class="tarjeta entrada" href="/juegos/">
+      <span class="etiqueta">Juegos</span>
+      <span class="titulo-entrada">Juegos de fútbol</span>
+      <span class="lema">Quiz con reto diario, «más o menos», adivina el club y adivina el jugador.</span>
+      <span class="enlace-mas">Jugar →</span>
+    </a>
+  </section>
+
+  <div class="contenedor bloque columnas">
+    <section class="principal">
+      <div class="cabeza-bloque"><h2 class="titulo-seccion">Resultados</h2><a class="enlace-mas" href="/resultados/">Todos</a></div>
+      {res.length === 0
+        ? <p class="vacio">Los resultados de la jornada aparecerán aquí.</p>
+        : <ul class="filas">{res.map((p) => <li><PartidoFila partido={p} /></li>)}</ul>}
+      <div class="cabeza-bloque sep"><h2 class="titulo-seccion">Próximos partidos <Ejemplo /></h2><a class="enlace-mas" href="/calendario/">Calendario</a></div>
+      <ul class="filas">{proximos().slice(0, 6).map((p) => <li><PartidoFila partido={p} /></li>)}</ul>
+      <FuenteDatos />
+    </section>
+    <aside class="lateral">
+      {COMPETICIONES.map((c) => (
+        <section>
+          <div class="cabeza-bloque"><h2 class="titulo-seccion">{c.nombre}</h2><a class="enlace-mas" href={`/${c.slug}/`}>Ver</a></div>
+          <TablaClasificacion filas={clasificacion(c.slug).slice(0, 5)} />
+        </section>
+      ))}
+      <Anuncio formato="300x250" />
+    </aside>
+  </div>
+
+  {COMPETICIONES.map((c) => (
+    <section class="contenedor bloque">
+      <div class="cabeza-bloque"><h2 class="titulo-seccion">Equipos de {c.nombre}</h2><a class="enlace-mas" href="/equipos/">Todos los equipos</a></div>
+      <CuadriculaEquipos equipos={equiposDe(c.slug)} />
+    </section>
+  ))}
+</Base>
+<style>
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding-top: 40px; }
+  .entradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .entrada { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 24px; text-decoration: none; transition: border-color .2s, transform .2s; animation: entrar .7s ease both; }
+  .entrada:hover { color: inherit; border-color: var(--acento); transform: translateY(-3px); }
+  .placa { display: inline-flex; align-items: center; height: 64px; padding: 12px 18px; background: #fff; border-radius: 6px; }
+  .placa img { display: block; height: 40px; width: auto; }
+  .lema { font-size: 15px; color: var(--texto-2); }
+  .titulo-entrada { font-family: var(--marca); font-size: 34px; letter-spacing: .03em; line-height: 1; }
+  .sep { margin-top: 36px; }
+</style>

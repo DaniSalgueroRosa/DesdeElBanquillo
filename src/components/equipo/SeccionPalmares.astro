@@ -1,0 +1,45 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+import { trofeoDe } from '../../data/clubes/utils';
+interface Props { nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const grupos = ficha.palmares ?? [];
+const total = grupos.flatMap((g) => g.competiciones).filter((c) => c.cuenta).reduce((s, c) => s + c.titulos, 0);
+---
+<section id="palmares" class="eq-sec" aria-labelledby="t-palmares">
+  <div class="eq-sec__cab"><div><h2 id="t-palmares">Palmarés histórico</h2><p class="eq-sec__sub">Títulos oficiales de {nombre}, agrupados por competición. No se incluyen torneos amistosos.</p></div></div>
+  {grupos.length === 0
+    ? <p class="eq-vacio">El palmarés de {nombre} se publicará cuando haya datos verificados.</p>
+    : <>
+      {total > 0 && (
+        <div class="eq-resumen">
+          <b>{total}</b>
+          <p>títulos oficiales en las competiciones principales (Primera División, Copa, Supercopa, competiciones UEFA y mundiales o intercontinentales). No incluye las categorías inferiores, los campeonatos regionales ni los torneos amistosos.</p>
+        </div>
+      )}
+      {grupos.map((g) => (
+        <div class="eq-grupo">
+          <h3 class="eq-grupo__nombre">{g.nombre}</h3>
+          {g.competiciones.length === 0
+            ? <p class="eq-vacio">{g.vacio ?? 'Sin títulos oficiales en esta categoría.'}</p>
+            : <ul class="eq-trofeos">
+                {g.competiciones.map((c) => {
+                  const foto = trofeoDe(c);
+                  return (
+                  <li class={foto ? 'eq-trofeo eq-trofeo--foto' : 'eq-trofeo'}>
+                    {foto && <img class="eq-trofeo__img" src={`/${foto.base}-${foto.anchos[0]}.webp`} srcset={foto.anchos.map((a) => `/${foto.base}-${a}.webp ${a}w`).join(', ')} sizes="96px" alt={foto.alt} loading="lazy" decoding="async" />}
+                    <div class="eq-trofeo__n">
+                      {!foto && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"></path><path d="M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M8.5 20h7M10 17h4"></path></svg>}
+                      {c.titulos}
+                    </div>
+                    <h4>{c.nombre}</h4>
+                    {c.temporadas.length > 0 && <ul class="eq-anos" aria-label="Temporadas">{c.temporadas.map((t) => <li>{t}</li>)}</ul>}
+                    {c.nota && <p>{c.nota}</p>}
+                  </li>
+                  );
+                })}
+              </ul>}
+        </div>
+      ))}
+    </>}
+</section>

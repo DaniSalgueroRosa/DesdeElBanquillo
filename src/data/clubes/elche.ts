@@ -1,0 +1,143 @@
+// Ficha de Elche CF (LALIGA EA SPORTS). Modelo completo: sevilla.ts.
+// Estado: pendiente → en-revision → completa. Lo que está comentado aún no se ha verificado; la página lo muestra como «pendiente».
+import type { FichaClub, Jugador } from './tipos';
+
+const J = (nombre: string, dorsal: number | null, posicion: Jugador['posicion'], nacionalidad: string, nacimiento: string, extra: Partial<Jugador> = {}): Jugador =>
+  ({ nombre, dorsal, posicion, nacionalidad, nacimiento, ...extra });
+
+const ficha: FichaClub = {
+  estado: 'en-revision',
+  // frase: { texto: '', fuente: '' },   // opcional y desactivada por ahora: todas las cabeceras muestran la línea de liga y temporada
+  nombreOficial: 'Elche Club de Fútbol, S. A. D.',
+  fundacion: '1922-08-28',
+  ciudad: 'Elche',
+  estadio: {
+    nombre: 'Martínez Valero', capacidad: 31388, inauguracion: '1976-09-08',
+    foto: { base: 'fotos/elche/estadio-panoramica', anchos: [1280, 1920, 2560], alt: 'Estadio Martínez Valero', foco: '50% 55%' },
+  },
+  presidente: 'Joaquín Buitrago',
+  directorDeportivo: 'Pepe Contreras',
+  entrenador: { nombre: 'Pepe Contreras', nota: 'Entrenador interino desde el 6 de diciembre de 2026' },
+  apodos: ['Ilicitanos', 'Franjiverdes'],
+
+  notaPlantilla: 'Plantilla 2026/27: nombre, fecha de nacimiento y nacionalidad según football-data.org (descargada el 7 de diciembre de 2026), contrastados el 7 de diciembre de 2026 con la lista de jugadores de la web oficial de Elche CF, de donde salen los dorsales y la posición. Se han omitido 2 jugadores sin posición o sin fecha de nacimiento en la fuente. Rubén Sánchez se incorporó el 1 de septiembre de 2026. No incluye contratos ni capitán.',
+  plantilla: [
+    J('Alejandro Iturbe', 13, 'POR', 'ESP', '2003-09-02'),
+    J('Matías Dituro', 1, 'POR', 'ARG', '1987-05-08'),
+    J('Bambo Diaby', 4, 'DEF', 'ESP', '1997-12-17'),
+    J('Buba', 2, 'DEF', 'ESP', '2007-08-06'),
+    J('Kevin Lomónaco', 15, 'DEF', 'ARG', '2002-01-08'),
+    J('Matia Barzic', 26, 'DEF', 'CRO', '2004-05-31'),
+    J('Pedro Bigas', 6, 'DEF', 'ESP', '1990-05-15'),
+    J('Roy Revivo', 3, 'DEF', 'ISR', '2003-05-22'),
+    J('Víctor Chust', 23, 'DEF', 'ESP', '2000-03-05'),
+    J('Rubén Sánchez', 22, 'DEF', 'ESP', '2001-02-04'),
+    J('Facundo Buonanotte', 10, 'MED', 'ARG', '2004-12-23'),
+    J('Federico Redondo', 5, 'MED', 'ARG', '2003-01-18'),
+    J('Gonzalo Villar', 12, 'MED', 'ESP', '1998-03-23'),
+    J('Javi Morcillo', 47, 'MED', 'ESP', '2006-03-15'),
+    J('Marc Aguado', 8, 'MED', 'ESP', '2000-02-22'),
+    J('Martim Neto', 16, 'MED', 'POR', '2003-01-14'),
+    J('Thomas Lemar', 18, 'MED', 'GLP', '1995-11-12'),
+    J('Abiel Osorio', 24, 'DEL', 'ARG', '2002-06-13'),
+    J('Adam', 32, 'MED', 'ESP', '2005-10-13'),
+    J('Ali Houary', 29, 'MED', 'ESP', '2005-08-05'),
+    J('Ezequiel Ponce', 9, 'DEL', 'ARG', '1997-03-29'),
+    J('Fernando Niño', 14, 'DEL', 'ESP', '2000-10-24'),
+    J('Germán Valera', 11, 'MED', 'ESP', '2002-03-16'),
+    J('Grady Diangana', 19, 'MED', 'COD', '1998-04-19'),
+    J('Josán Fernández', 17, 'MED', 'ESP', '1989-12-03'),
+    J('Lucas Cepeda', 21, 'DEL', 'CHI', '2002-10-31'),
+    J('Tete Morente', 20, 'DEL', 'ESP', '1996-12-04'),
+    J('Yago Santiago', 7, 'MED', 'ESP', '2003-04-15'),
+  ],
+  cedidos: [],
+  palmares: [
+    { id: 'liga', nombre: 'Liga nacional', competiciones: [
+      { nombre: 'Segunda División', titulos: 2, temporadas: ['1959', '2013'], nota: 'Subcampeón en 1973, 1988 y 2025.' },
+      { nombre: 'Tercera División', titulos: 3, temporadas: ['1955', '1957', '1958'], nota: 'Subcampeón en 1949.' },
+    ] },
+  ],
+
+  notaClub: 'Datos institucionales, palmarés y goleadores tomados de Wikipedia (es), versión del 6 de diciembre de 2026, y entrenador de la tabla de equipos de la competición 2026-27 (7 de diciembre de 2026). Pendientes de contrastar con la web oficial del club.',
+  equipaciones: [
+    {
+      tipo: 'local', temporada: '2026/27', fabricante: 'Nike', colores: ['Blanco', 'Verde', 'Negro'],
+      descripcion: 'Camiseta blanca con una franja horizontal verde más protagonista que en la temporada anterior, ribete negro en el cuello y los puños y un sutil detalle de palmera, símbolo de la ciudad.',
+      dibujo: { base: '#ffffff', remate: '#12843a' },
+      fuentes: [{ nombre: 'Footy Headlines', url: 'https://www.footyheadlines.com/0173171381/elche-cf-26-27-home-kit-released.html' }],
+      nota: 'Presentada el 17 de julio de 2026. Datos de Footy Headlines; pendiente de contrastar con la web oficial del club.',
+    },
+    {
+      tipo: 'visitante', temporada: '2026/27', fabricante: 'Nike', colores: ['Morado', 'Dorado'], disponible: 'En la tienda oficial del club',
+      descripcion: 'Base morada con un patrón de puntos tipo trama y sutiles líneas onduladas en el pecho y las mangas; detalles dorados metálicos en el escudo y en el bajo.',
+      dibujo: { base: '#6a2c91', remate: '#c9a227' },
+      fuentes: [{ nombre: 'Footy Headlines', url: 'https://www.footyheadlines.com/5168214644/elche-26-27-away-kit-released.html' }],
+      nota: 'Datos de Footy Headlines; pendiente de contrastar con la web oficial del club.',
+    },
+    {
+      tipo: 'tercera', temporada: '2026/27', fabricante: 'Nike', nombreDiseno: 'Negro y verde', colores: ['Negro', 'Verde'],
+      descripcion: 'Negro y verde en degradado, de negro a verde. Según la fuente, el diseño se inspira en la segunda equipación del FC Barcelona de la temporada 2012-13 (el titular dice 2013-14).',
+      dibujo: { base: '#111111', remate: '#12843a' },
+      fuentes: [{ nombre: 'Footy Headlines', url: 'https://www.footyheadlines.com/9076982879/elche-26-27-third-kit-released-barcelona-2013-14-design.html' }],
+      nota: 'Presentada el 22 de julio de 2026. Datos de Footy Headlines; pendiente de contrastar con la web oficial del club.',
+    },
+  ],
+  records: [
+    { titulo: 'Máximo goleador histórico', valor: 'Nino', detalle: '135 goles con el club según El Español (junio de 2021, al retirarse).' },
+    { titulo: 'Máximo goleador en Primera División', valor: '80 · Romero', detalle: 'Según el anexo de Wikipedia (versión del 19 de septiembre de 2026).' },
+    { titulo: 'Máximo goleador en Segunda División', valor: '86 · Nino', detalle: 'Según el anexo de Wikipedia (versión del 19 de septiembre de 2026).' },
+  ],
+  mercado: {
+    altas: [
+      { nombre: 'Martín Anselmi', club: 'Entrenador' },
+      { nombre: 'Gonzalo Villar', club: 'Dinamo de Zagreb' },
+      { nombre: 'Buba Sangaré', club: 'Roma', detalle: 'cedido' },
+      { nombre: 'Chust', club: 'Cádiz', detalle: 'cedido' },
+      { nombre: 'Fer Niño', club: 'Burgos' },
+      { nombre: 'Ali Houary', club: 'Mirandés', detalle: 'regresa de cesión' },
+      { nombre: 'Abiel Osorio', club: 'Defensa y Justicia', detalle: 'regresa de cesión' },
+      { nombre: 'Barzic', club: 'Cultural', detalle: 'regresa de cesión' },
+      { nombre: 'Bambo Diaby', club: 'Granada', detalle: 'regresa de cesión' },
+      { nombre: 'Rafa Núñez', club: 'Eldense', detalle: 'regresa de cesión' },
+      { nombre: 'Dani Martín', club: 'Huesca', detalle: 'regresa de cesión' },
+      { nombre: 'Alcañiz', club: 'Cartagena', detalle: 'regresa de cesión' },
+      { nombre: 'Javi Morcillo', club: 'Atlético de Madrid' },
+      { nombre: 'Facundo Buonanotte', club: 'Brighton', detalle: 'cedido' },
+      { nombre: 'Perrotta', club: 'Banfield) y Ezequiel Ponce (Houston Dynamo' },
+      { nombre: 'Rubén Sánchez', club: 'Espanyol' },
+      { nombre: 'Revivo', club: 'Maccabi Tel Aviv' },
+      { nombre: 'Lemar', club: 'Atlético de Madrid', detalle: 'cedido' },
+      { nombre: 'Lomónaco', club: 'Independiente' },
+    ],
+    bajas: [
+      { nombre: 'Eder Sarabia', club: 'Entrenador' },
+      { nombre: 'Febas', club: 'Celta' },
+      { nombre: 'André Silva', club: 'Oporto' },
+      { nombre: 'Leo Pétrot', club: 'Anderlecht' },
+      { nombre: 'Álvaro Rodríguez', club: 'Bournemouth' },
+      { nombre: 'Rafa Mir', club: 'Sevilla', detalle: 'fin de cesión' },
+      { nombre: 'Héctor Fort e Iñaki Peña', club: 'Barcelona', detalle: 'fin de cesión' },
+      { nombre: 'Pedrosa', club: 'Sevilla', detalle: 'fin de cesión' },
+      { nombre: 'Perrotta', club: 'Defensa y Justicia', detalle: 'cedido' },
+      { nombre: 'John Donald Chetauya', club: 'Mallorca', detalle: 'cedido' },
+    ],
+    fuente: 'Mercado de verano 2026 (cerrado el 1 de septiembre), según la prensa deportiva: Flashscore, «Los fichajes de LaLiga 26/27: altas y bajas de los clubes de Primera». Incluye regresos y finales de cesión; la fuente da a veces solo el apellido y no siempre indica el destino. Pendiente de contrastar con la web oficial del club.',
+    actualizado: '2026-12-13',
+  },
+  actualizado: '2026-12-13',
+  fuentes: [
+    { nombre: 'football-data.org: LaLiga 2026-27 (equipos y plantillas)', url: 'https://www.football-data.org/', usado: 'plantilla: nombre, posición, fecha de nacimiento y nacionalidad (descargada el 7 de diciembre de 2026)' },
+    { nombre: 'Web oficial de Elche CF: plantilla', url: 'https://www.elchecf.es/', usado: 'dorsales, posiciones y nombres contrastados el 7 de diciembre de 2026' },
+    { nombre: 'Wikipedia (es): Elche Club de Fútbol', url: 'https://es.wikipedia.org/wiki/Elche_Club_de_F%C3%BAtbol', usado: 'datos institucionales, presidente, director deportivo y palmarés (versión del 6 de diciembre de 2026)' },
+    { nombre: 'Wikipedia (es): Primera División de España 2026-27', url: 'https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2026-27', usado: 'entrenador actual y cambios de entrenador de la temporada (versión del 7 de diciembre de 2026)' },
+    { nombre: 'EFE (vía Infobae): El Elche destituye a Martín Anselmi', url: 'https://www.infobae.com/america/agencias/2026/12/06/el-elche-destituye-al-argentino-martin-anselmi-tras-la-derrota-ante-osasuna/', usado: 'cese de Anselmi y entrenador interino Pepe Contreras (6 de diciembre de 2026)' },
+    { nombre: 'Alicante Plaza: aforo ordinario del Martínez Valero', url: 'https://alicanteplaza.es/alicanteplaza/deportesalicante/mas-de-medio-millon-de-espectadores-paso-por-las-gradas-del-martinez-valero-en-laliga-ea-sports-2025-26', usado: 'aforo ordinario de 31.388 localidades (otras fuentes dan cifras algo distintas)' },
+    { nombre: 'Wikipedia (es): Rubén Sánchez Sáez', url: 'https://es.wikipedia.org/wiki/Rub%C3%A9n_S%C3%A1nchez_S%C3%A1ez', usado: 'fecha de nacimiento, posición y fichaje del 1 de septiembre de 2026 (consultada el 7 de diciembre de 2026)' },
+    { nombre: 'El Español: Nino se retira como leyenda del Elche y del fútbol español', url: 'https://www.elespanol.com/alacant/esport/elx-cf/20210607/nino-retira-leyenda-elche-futbol-espanol/587192487_0.html', usado: 'Nino, máximo goleador histórico del club (junio de 2021)' },
+    { nombre: 'Wikipedia (es): Anexo:Estadísticas del Elche Club de Fútbol', url: 'https://es.wikipedia.org/wiki/Anexo:Estad%C3%ADsticas_del_Elche_Club_de_F%C3%BAtbol', usado: 'Máximos goleadores por categoría (versión del 19 de septiembre de 2026)' },
+    { nombre: 'Flashscore: altas y bajas de los clubes de LaLiga 26/27', url: 'https://www.flashscore.es/noticias/futbol-laliga-ea-sports-los-fichajes-de-laliga-26-27-altas-y-bajas-de-los-clubes-de-primera/Qs0dtkMc/', usado: 'altas y bajas del mercado de verano 2026 (consultado el 13 de diciembre de 2026)' },
+  ],
+};
+
+export default ficha;

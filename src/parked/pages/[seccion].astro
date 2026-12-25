@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TarjetaArticulo from '../components/TarjetaArticulo.astro';
+import PartidoFila from '../components/PartidoFila.astro';
+import TablaClasificacion from '../components/TablaClasificacion.astro';
+import Anuncio from '../components/Anuncio.astro';
+import { MENU } from '../data/secciones';
+import { competiciones, resultados, proximos, clasificacion } from '../lib/datos';
+
+export function getStaticPaths() {
+  return MENU.map((s) => ({ params: { seccion: s.slug }, props: { nombre: s.nombre } }));
+}
+const { seccion } = Astro.params;
+const { nombre } = Astro.props;
+const articulos = (await getCollection('articulos', (a) => a.data.seccion === seccion)).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const esCompeticion = competiciones.some((c) => c.slug === seccion);
+const res = esCompeticion ? resultados(seccion).slice(0, 4) : [];
+const prox = esCompeticion ? proximos(seccion).slice(0, 4) : [];
+const tabla = esCompeticion ? clasificacion(seccion) : [];
+---
+<Base titulo={nombre} descripcion={`Noticias, previas y crónicas de ${nombre}.`}>
+  <div class="contenedor pagina">
+    <h1 class="titulo-pagina">{nombre}</h1>
+    <p class="subtitulo">Noticias, previas y crónicas{esCompeticion ? ', resultados y clasificación' : ''}.</p>
+    <div class="columnas">
+      <section class="principal">
+        {articulos.length === 0
+          ? <p class="meta">Todavía no hay artículos en esta sección.</p>
+          : <div class="cartas">{articulos.map((a) => <TarjetaArticulo articulo={a} />)}</div>}
+      </section>
+      {esCompeticion && (
+        <aside class="lateral">
+          {res.length > 0 && <section><h2 class="titulo-seccion">Últimos resultados</h2><ul class="lista">{res.map((p) => <li><PartidoFila partido={p} competicion={false} /></li>)}</ul></section>}
+          {prox.length > 0 && <section><h2 class="titulo-seccion">Próximos partidos</h2><ul class="lista">{prox.map((p) => <li><PartidoFila partido={p} competicion={false} /></li>)}</ul></section>}
+          {tabla.length > 0 && <section><h2 class="titulo-seccion">Clasificación</h2><TablaClasificacion filas={tabla} /></section>}
+          <Anuncio formato="300x250" />
+        </aside>
+      )}
+    </div>
+  </div>
+</Base>
+<style>
+  .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+</style>

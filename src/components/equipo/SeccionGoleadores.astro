@@ -1,0 +1,90 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+import { nacionalidad, iniciales } from '../../data/clubes/utils';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { slug, nombre, ficha } = Astro.props;
+const lista = [...(ficha.goleadores ?? [])].sort((a, b) => b.goles - a.goles);
+// Posición con empates (1, 2, 2, 4…)
+const filas = lista.map((g, i) => ({ g, pos: lista.findIndex((x) => x.goles === g.goles) + 1 }));
+const VISIBLES = 10;
+const guion = (n?: number) => (n === undefined ? '—' : String(n));
+const hayNotas = lista.some((g) => g.nota);
+// La columna «Camiseta» solo existe si algún goleador tiene dorsal confirmado (con su temporada).
+const hayDorsal = lista.some((g) => g.dorsal !== undefined && g.dorsalTemporada);
+// Silueta de camiseta (viewBox 0 0 200 220), la misma que usa Equipaciones.
+const CUERPO = 'M62 18 L22 36 L4 90 L38 104 L46 84 L46 204 Q46 212 54 212 L146 212 Q154 212 154 204 L154 84 L162 104 L196 90 L178 36 L138 18 Q128 40 100 40 Q72 40 62 18 Z';
+---
+<section id="goleadores" class="eq-sec" aria-labelledby="t-goleadores">
+  <div class="eq-sec__cab"><div><h2 id="t-goleadores">Goleadores históricos</h2><p class="eq-sec__sub">Los máximos anotadores de toda la historia de {nombre}, ordenados de mayor a menor número de goles.</p></div></div>
+  {lista.length === 0
+    ? <p class="eq-vacio">La tabla de goleadores históricos de {nombre} se publicará cuando haya datos verificados.</p>
+    : <>
+      <div class="eq-tabla">
+        <table>
+          <caption class="sr">Máximos goleadores históricos de {nombre}</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Jugador</th>{hayDorsal && <th scope="col" class="n">Camiseta</th>}<th scope="col" class="n">Goles</th><th scope="col" class="n">Liga</th><th scope="col" class="n">Copa</th><th scope="col" class="n">Europa</th><th scope="col" class="n">Partidos</th><th scope="col">Temporadas</th></tr>
+          </thead>
+          <tbody id="eq-gol">
+            {filas.map(({ g, pos }, i) => {
+              return (
+                <tr class={i >= VISIBLES ? 'eq-oculta' : undefined}>
+                  <td class="pos">{pos}</td>
+                  <td>
+                    <div class="quien">
+                      <span class="eq-mini" aria-hidden="true">{iniciales(g.nombre)}</span>
+                      <span class="nombre">{g.nombre}<small>{nacionalidad(g.nacionalidad)}</small></span>
+                    </div>
+                  </td>
+                  {hayDorsal && (
+                    <td class="n">
+                      {g.dorsal !== undefined && g.dorsalTemporada
+                        ? <span class="eq-cam" title={`Dorsal ${g.dorsal} en ${g.dorsalTemporada}`}>
+                            <svg viewBox="0 0 200 220" role="img" aria-label={`Camiseta ilustrada con el dorsal ${g.dorsal}, temporada ${g.dorsalTemporada}`}>
+                              <path d={CUERPO} style="fill: var(--club)"></path>
+                              <text x="100" y="146" text-anchor="middle" font-size="78" font-weight="800" style="fill: var(--club-sobre)">{g.dorsal}</text>
+                            </svg>
+                            <small>{g.dorsalTemporada}</small>
+                          </span>
+                        : '—'}
+                    </td>
+                  )}
+                  <td class="n goles" title={g.nota}>{g.golesTexto ?? g.goles}</td>
+                  <td class="n">{guion(g.liga)}</td>
+                  <td class="n">{guion(g.copa)}</td>
+                  <td class="n">{guion(g.europa)}</td>
+                  <td class="n">{guion(g.partidos)}</td>
+                  <td>{g.temporadas}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {lista.length > VISIBLES && (
+        <div class="eq-mas"><button type="button" id="eq-gol-mas" data-paso="12">Ver más jugadores <span id="eq-gol-resta">({lista.length - VISIBLES} más)</span></button></div>
+      )}
+      <noscript><style>.eq-oculta {display: table-row !important}</style></noscript>
+      <p class="eq-nota-pie">{ficha.notaGoleadores} Liga: Primera y Segunda División · Europa: competiciones UEFA · «—»: desglose no disponible.{hayDorsal && ' Camiseta: ilustración con los colores del club y el dorsal confirmado en la temporada indicada; no es la camiseta real de ese año.'}</p>
+      {hayNotas && (
+        <ul class="eq-nota-pie" style="padding-left:18px">
+          {lista.filter((g) => g.nota).map((g) => <li><b>{g.nombre}:</b> {g.nota}</li>)}
+        </ul>
+      )}
+    </>}
+</section>
+<script>
+  // Carga progresiva: cada pulsación muestra más filas de la tabla.
+  const boton = document.getElementById('eq-gol-mas') as HTMLButtonElement | null;
+  if (boton) {
+    boton.addEventListener('click', () => {
+      const ocultas = document.querySelectorAll<HTMLElement>('#eq-gol .eq-oculta');
+      const paso = Number(boton.dataset.paso ?? 12);
+      ocultas.forEach((tr, i) => { if (i < paso) tr.classList.remove('eq-oculta'); });
+      const quedan = Math.max(0, ocultas.length - paso);
+      const resta = document.getElementById('eq-gol-resta');
+      if (resta) resta.textContent = `(${quedan} más)`;
+      if (quedan === 0) boton.parentElement?.remove();
+    });
+  }
+</script>

@@ -1,0 +1,82 @@
+---
+// Plantilla como campo por posiciones: cuatro zonas (portería, defensa, centro del campo, delantera).
+// Cada zona se abre en una lista con dorsal, nombre, edad y etiquetas. Sin fotografías de personas.
+import type { FichaClub, Jugador, Posicion } from '../../data/clubes/tipos';
+import { edad, nacionalidad } from '../../data/clubes/utils';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const plantilla = ficha.plantilla ?? [];
+const cedidos = ficha.cedidos ?? [];
+const ent = ficha.entrenador;
+// De arriba (ataque) a abajo (portería), como se ve un campo vertical.
+const zonas: { pos: Posicion; nombre: string }[] = [
+  { pos: 'DEL', nombre: 'Delantera' },
+  { pos: 'MED', nombre: 'Centro del campo' },
+  { pos: 'DEF', nombre: 'Defensa' },
+  { pos: 'POR', nombre: 'Portería' },
+];
+const deZona = (pos: Posicion): Jugador[] =>
+  plantilla.filter((j) => j.posicion === pos).sort((a, b) => (a.dorsal ?? 999) - (b.dorsal ?? 999) || a.nombre.localeCompare(b.nombre, 'es'));
+const conJugadores = zonas.map((z) => ({ ...z, jugadores: deZona(z.pos) })).filter((z) => z.jugadores.length > 0);
+---
+<section id="plantilla" class="eq-sec" aria-labelledby="t-plantilla">
+  <div class="eq-sec__cab">
+    <div><h2 id="t-plantilla">Plantilla</h2><p class="eq-sec__sub">Pulsa una zona del campo para ver a sus jugadores: dorsal, nombre, edad y etiquetas.</p></div>
+    {plantilla.length > 0 && (
+      <div class="eq-campo-acc">
+        <span class="eq-chip eq-chip--ok">Temporada 2026/27 · {plantilla.length} jugadores</span>
+        <button type="button" class="eq-campo-todas" id="eq-abrir-todas">Abrir todas</button>
+      </div>
+    )}
+  </div>
+
+  {plantilla.length === 0
+    ? <p class="eq-vacio">La plantilla de {nombre} se publicará cuando haya datos verificados.</p>
+    : <>
+      <div class="eq-campo" id="eq-campo">
+        <span class="eq-campo__area eq-campo__area--ar" aria-hidden="true"></span>
+        <span class="eq-campo__area eq-campo__area--ab" aria-hidden="true"></span>
+        {conJugadores.map((z) => (
+          <details class="eq-zona" data-zona={z.pos}>
+            <summary>
+              <span class="eq-zona__tit"><b>{z.nombre}</b><small>{z.jugadores.length} {z.jugadores.length === 1 ? 'jugador' : 'jugadores'}</small></span>
+              <span class="eq-zona__fichas" aria-hidden="true">
+                {z.jugadores.map((j) => <span class:list={['eq-ficha', { 'eq-ficha--cap': j.capitan, 'eq-ficha--sd': j.dorsal === null }]}>{j.dorsal ?? '–'}</span>)}
+              </span>
+            </summary>
+            <ul class="eq-zona__lista" aria-label={`${z.nombre}: ${z.jugadores.length} ${z.jugadores.length === 1 ? 'jugador' : 'jugadores'}`}>
+              {z.jugadores.map((j) => (
+                <li class="eq-jugador">
+                  <span class="eq-jugador__dorsal" aria-label={j.dorsal ? `Dorsal ${j.dorsal}` : 'Sin dorsal asignado'}>{j.dorsal ?? '–'}</span>
+                  <span class="eq-jugador__nombre"><b>{j.nombre}</b><small>{edad(j.nacimiento)} años · {nacionalidad(j.nacionalidad)}</small></span>
+                  <span class="eq-jugador__tags">
+                    {j.capitan && <span class="eq-et eq-et--cap">Capitán</span>}
+                    {j.canterano && <span class="eq-et">Cantera</span>}
+                    {j.cedidoDe && <span class="eq-et eq-et--ced">Cedido por {j.cedidoDe}</span>}
+                    {j.procedencia && <span class="eq-et">Procede de {j.procedencia}</span>}
+                    {j.contrato && <span class="eq-et eq-et--c">Contrato hasta {j.contrato}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        {ent && (
+          <div class="eq-banquillo">
+            <span class="eq-etiqueta">Banquillo</span>
+            <span class="eq-banquillo__ent"><b>{ent.nombre}</b> · entrenador</span>
+          </div>
+        )}
+      </div>
+
+      <p class="eq-nota-pie">Las edades se calculan a la fecha en que se genera la web. Los jugadores sin dorsal asignado aparecen con «–».{cedidos.length > 0 ? <> Los cedidos a otros clubes están en <a href="#mercado">Altas y bajas</a>.</> : ''}{ficha.notaPlantilla ? ' ' + ficha.notaPlantilla : ''}</p>
+    </>}
+</section>
+<script>
+  // «Abrir todas / Cerrar todas»: abre o cierra las cuatro zonas a la vez.
+  const boton = document.getElementById('eq-abrir-todas');
+  const zonas = () => Array.from(document.querySelectorAll<HTMLDetailsElement>('#eq-campo .eq-zona'));
+  const sincronizar = () => { if (boton) boton.textContent = zonas().every((z) => z.open) ? 'Cerrar todas' : 'Abrir todas'; };
+  boton?.addEventListener('click', () => { const abrir = !zonas().every((z) => z.open); zonas().forEach((z) => { z.open = abrir; }); sincronizar(); });
+  zonas().forEach((z) => z.addEventListener('toggle', sincronizar));
+</script>

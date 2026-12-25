@@ -1,0 +1,17 @@
+---
+import type { Noticia } from '../../data/clubes/tipos';
+import TarjetaNoticia from './TarjetaNoticia.astro';
+interface Props { slug: string; nombre: string; noticias: Noticia[] }
+const { slug, nombre, noticias } = Astro.props;
+const ordenadas = [...noticias].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const tipos = ['Recientes', 'Destacadas', 'Fichajes confirmados', 'Rumores', 'Lesiones', 'Declaraciones', 'Crónicas', 'Análisis', 'Institucional'];
+---
+<section id="noticias" class="eq-sec" aria-labelledby="t-noticias">
+  <div class="eq-sec__cab">
+    <div><h2 id="t-noticias">Noticias</h2><p class="eq-sec__sub">Actualidad exclusiva de {nombre}. Los rumores se muestran siempre diferenciados de la información confirmada.</p></div>
+  </div>
+  <ul class="eq-tipos" aria-label="Tipos de contenido">{tipos.map((t) => <li>{t}</li>)}</ul>
+  {ordenadas.length > 0
+    ? <ul class="eq-malla-noticias">{ordenadas.map((n) => <TarjetaNoticia noticia={n} slug={slug} nombre={nombre} />)}</ul>
+    : <p class="eq-vacio">Todavía no hay noticias publicadas de {nombre}. Cuando se publiquen, aparecerán aquí con su fotografía, titular y fecha, y las tres más recientes subirán al panel de la cabecera.</p>}
+</section>

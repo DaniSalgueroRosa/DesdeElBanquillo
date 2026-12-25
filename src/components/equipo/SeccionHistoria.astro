@@ -1,0 +1,25 @@
+---
+// Línea del tiempo del club. Los hitos salen de la fundación, el palmarés y el estadio de la ficha, más los `hitos` que se añadan a mano con fuente.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { hitosDe } from '../../lib/derivados';
+interface Props { nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const hitos = hitosDe(ficha, nombre);
+const ETQ = { club: 'Club', titulo: 'Título', estadio: 'Estadio', hito: 'Hito' } as const;
+---
+<section id="historia" class="eq-sec" aria-labelledby="t-historia">
+  <div class="eq-sec__cab"><div><h2 id="t-historia">Historia del club</h2><p class="eq-sec__sub">Los momentos clave de {nombre}, de más antiguo a más reciente.</p></div></div>
+  {hitos.length < 3
+    ? <p class="eq-vacio">La línea del tiempo de {nombre} se publicará cuando haya datos verificados.</p>
+    : <>
+      <ol class="eq-tiempo">
+        {hitos.map((h) => (
+          <li class={`eq-tiempo__hito eq-tiempo__hito--${h.tipo}`}>
+            <span class="eq-tiempo__anio">{h.etiqueta}</span>
+            <span class="eq-tiempo__texto">{h.texto}<small>{ETQ[h.tipo]}</small></span>
+          </li>
+        ))}
+      </ol>
+      <p class="eq-nota-pie">Los hitos se calculan con la fundación, el palmarés y el estadio de la ficha del club. Cuando haya más hechos verificados (descensos, ascensos, finales, grandes remontadas) se irán añadiendo.</p>
+    </>}
+</section>

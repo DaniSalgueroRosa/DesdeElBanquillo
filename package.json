@@ -1,0 +1,27 @@
+{
+  "name": "desde-el-banquillo",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "datos": "node --env-file-if-exists=.env scripts/datos.mjs",
+    "web": "astro build && node scripts/web-local.mjs",
+    "astro": "astro",
+    "estado": "node scripts/estado-equipos.mjs",
+    "plantillas": "node --env-file-if-exists=.env scripts/plantillas.mjs",
+    "partidos": "python scripts/partidos-wikipedia.py",
+    "highlightly": "node --env-file-if-exists=.env scripts/highlightly.mjs",
+    "hoy": "node --env-file-if-exists=.env scripts/actualizar-hoy.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PartidoFila from '../components/PartidoFila.astro';
+import Ejemplo from '../components/Ejemplo.astro';
+import FuenteDatos from '../components/FuenteDatos.astro';
+import { proximos, agrupar, dia } from '../lib/datos';
+const dias = agrupar(proximos(), (p) => dia(p.fecha));
+---
+<Base titulo="Calendario" descripcion="Próximos partidos de LALIGA EA SPORTS y LALIGA HYPERMOTION por día.">
+  <div class="contenedor pagina">
+    <h1 class="titulo-pagina">Calendario</h1>
+    <p class="subtitulo">Próximos partidos, en hora peninsular española. <Ejemplo /></p>
+    {dias.length === 0 && <p class="vacio">No hay partidos programados.</p>}
+    <FuenteDatos />
+    {dias.map(([d, lista]) => (
+      <section class="bloque">
+        <h2 class="titulo-seccion dia">{d}</h2>
+        <ul class="filas">{lista.map((p) => <li><PartidoFila partido={p} soloHora /></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>.dia::first-letter { text-transform: uppercase; }</style>

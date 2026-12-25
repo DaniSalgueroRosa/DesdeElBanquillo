@@ -1,0 +1,9 @@
+---
+interface Props { formato?: '728x90' | '300x250' }
+const { formato = '728x90' } = Astro.props;
+const [w, h] = formato.split('x');
+---
+<div class="anuncio" style={`max-width:${w}px;height:${h}px`} aria-hidden="true">Espacio publicitario reservado · {formato.replace('x', '×')}</div>
+<style>
+  .anuncio { width: 100%; margin: 0 auto; border: 1px dashed #475569; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); }
+</style>

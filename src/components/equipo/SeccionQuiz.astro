@@ -1,0 +1,31 @@
+---
+// «Ponte a prueba»: acceso al quiz del club (/juegos/quiz/<club>/). Solo aparece si la ficha da para un quiz (ver src/lib/quizClub.ts).
+import { quizDeClub, PREGUNTAS_POR_PARTIDA } from '../../lib/quizClub';
+import { delClub } from '../../lib/derivados';
+interface Props { slug: string; nombre: string }
+const { slug, nombre } = Astro.props;
+const q = quizDeClub(slug);
+const ORDEN = ['Historia', 'Estadio', 'El club', 'Palmarés', 'Goleadores', 'Plantilla', 'Equipación'];
+const cats = q ? ORDEN.filter((c) => q.categorias[c]) : [];
+---
+{q && (
+  <section id="quiz" class="eq-sec" aria-labelledby="t-quiz" data-quiz-club={slug}>
+    <div class="eq-sec__cab"><div><h2 id="t-quiz">Ponte a prueba</h2><p class="eq-sec__sub">Quiz {delClub(nombre)}: {Math.min(PREGUNTAS_POR_PARTIDA, q.preguntas.length)} preguntas por partida, sacadas de esta ficha.</p></div></div>
+    <div class="eq-card eq-quiz">
+      <p>¿Cuánto sabes {delClub(nombre)}? Hay {q.preguntas.length} preguntas sobre {cats.map((c) => c.toLowerCase()).join(', ')}; cada partida toma {Math.min(PREGUNTAS_POR_PARTIDA, q.preguntas.length)} distintas.</p>
+      <p class="eq-quiz__record" data-quiz-record hidden></p>
+      <p><a class="eq-boton" href={`/juegos/quiz/${slug}/`}>Jugar el quiz {delClub(nombre)}</a></p>
+      <p class="eq-nota-pie">Las preguntas solo usan datos de esta ficha; si un dato está pendiente, no se pregunta. Tu mejor resultado se guarda solo en este navegador.</p>
+    </div>
+    <script is:inline>
+      (function () {
+        try {
+          var s = document.getElementById('quiz'); if (!s) return;
+          var r = JSON.parse(localStorage.getItem('deb:juegos:quizclub') || '{}')[s.getAttribute('data-quiz-club')];
+          var p = s.querySelector('[data-quiz-record]');
+          if (r && p && r.de) { p.textContent = 'Tu mejor resultado: ' + r.mejor + ' de ' + r.de + ' (' + r.partidas + (r.partidas === 1 ? ' partida' : ' partidas') + ').'; p.hidden = false; }
+        } catch (e) {}
+      })();
+    </script>
+  </section>
+)}

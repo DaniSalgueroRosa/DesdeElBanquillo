@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Marcador from '../../components/Marcador.astro';
+import PartidoFila from '../../components/PartidoFila.astro';
+import Ejemplo from '../../components/Ejemplo.astro';
+import FuenteDatos from '../../components/FuenteDatos.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { partidos, equipo, competicion, fechaLarga } from '../../lib/datos';
+
+export function getStaticPaths() {
+  return partidos.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const l = equipo(p.local), v = equipo(p.visitante);
+const misma = partidos.filter((x) => x.competicion === p.competicion && x.jornada === p.jornada && x.id !== p.id);
+const titulo = `${l.nombre} - ${v.nombre}`;
+---
+<Base titulo={titulo} descripcion={`${competicion(p.competicion)?.nombre}: ${titulo}.`}>
+  <section class="contenedor pagina cabeza"><Marcador partido={p} /></section>
+  <div class="contenedor bloque columnas">
+    <section class="principal">
+      <h1 class="titulo-seccion">Ficha del partido <Ejemplo /></h1>
+      <section class="tarjeta ficha">
+        <dl>
+          <dt>Competición</dt><dd>{competicion(p.competicion)?.nombre}</dd>
+          <dt>Jornada</dt><dd>{p.jornada}</dd>
+          <dt>Fecha</dt><dd>{fechaLarga(p.fecha)}</dd>
+          {p.estadio && <><dt>Estadio</dt><dd>{p.estadio}</dd></>}
+          <dt>Local</dt><dd><a href={`/equipos/${l.slug}/`}>{l.nombre}</a></dd>
+          <dt>Visitante</dt><dd><a href={`/equipos/${v.slug}/`}>{v.nombre}</a></dd>
+        </dl>
+      </section>
+      <FuenteDatos comp={p.competicion} />
+    </section>
+    <aside class="lateral">
+      {misma.length > 0 && <section><h2 class="titulo-seccion">Misma jornada</h2><ul class="lista">{misma.slice(0, 6).map((x) => <li><PartidoFila partido={x} comp={false} /></li>)}</ul></section>}
+      <Anuncio formato="300x250" />
+    </aside>
+  </div>
+</Base>
+<style>
+  .cabeza { padding-bottom: 8px; }
+  .ficha { padding: 18px 20px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 15px; }
+  dt { color: var(--apagado); }
+  dd { margin: 0; }
+</style>

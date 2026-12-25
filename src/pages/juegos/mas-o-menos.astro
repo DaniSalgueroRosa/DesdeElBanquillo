@@ -1,0 +1,17 @@
+---
+import JuegoPagina from '../../components/JuegoPagina.astro';
+import { modosMom } from '../../lib/juegos';
+const modos = modosMom();
+---
+<JuegoPagina
+  titulo="Más o menos"
+  descripcion="Juego de comparar: aforo de estadios, títulos, goles del máximo goleador y año de fundación de los clubes de LALIGA EA SPORTS y LALIGA HYPERMOTION."
+  subtitulo="¿Más o menos que el club anterior? Encadena aciertos y bate tu mejor racha."
+  script="mas-o-menos"
+  datos={modos}
+  reglas={[
+    'Se te enseña el dato de un club y el nombre de otro: decide si el segundo tiene más o menos (o se fundó antes o después).',
+    'Si aciertas, el segundo club pasa a ser el de referencia. El juego termina con el primer fallo.',
+    'Tu mejor racha de cada modo se guarda en este navegador.',
+  ]}
+/>

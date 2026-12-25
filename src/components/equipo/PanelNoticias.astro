@@ -1,0 +1,19 @@
+---
+// Panel claro y flotante que se superpone a la parte inferior de la cabecera: etiqueta roja, «Ver todas» y tres tarjetas.
+import type { Noticia } from '../../data/clubes/tipos';
+import TarjetaNoticia from './TarjetaNoticia.astro';
+interface Props { slug: string; nombre: string; noticias: Noticia[] }
+const { slug, nombre, noticias } = Astro.props;
+const ultimas = [...noticias].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 3);
+const huecos = ultimas.length === 0 ? [0, 1, 2] : [];
+---
+<section class="eq-panel" aria-labelledby="eq-ultimas">
+  <div class="eq-panel__cab">
+    <h2 class="eq-tag" id="eq-ultimas"><span>Últimas noticias</span></h2>
+    <a class="eq-vertodas" href="#noticias">Ver todas <b aria-hidden="true">→</b></a>
+  </div>
+  <ul class="eq-noticias">
+    {ultimas.map((n) => <TarjetaNoticia noticia={n} slug={slug} nombre={nombre} />)}
+    {huecos.map(() => <TarjetaNoticia slug={slug} nombre={nombre} />)}
+  </ul>
+</section>

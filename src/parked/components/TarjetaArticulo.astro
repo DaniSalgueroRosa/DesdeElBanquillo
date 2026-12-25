@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { nombreSeccion } from '../data/secciones';
+import { fechaCorta } from '../lib/datos';
+import { minutosLectura, textoLectura } from '../lib/lectura';
+interface Props { articulo: CollectionEntry<'articulos'>; imagen?: boolean }
+const { articulo, imagen = true } = Astro.props;
+const a = articulo.data;
+const lectura = textoLectura(minutosLectura(articulo.body));
+const tipos: Record<string, string> = { previa: 'Previa', cronica: 'Crónica', opinion: 'Opinión', noticia: '' };
+---
+<article class="tarjeta carta">
+  {imagen && (
+    a.imagen
+      ? <img src={a.imagen.src} alt={a.imagen.alt} loading="lazy" class="foto" />
+      : <div class="foto vacia" aria-hidden="true">
+          <svg width="56" height="70" viewBox="0 0 100 124" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="92" height="108" rx="10" stroke="#334155" stroke-width="4.5"></rect><rect x="32" y="4" width="36" height="16" rx="5" fill="#334155"></rect><g stroke="#334155" stroke-width="1.8"><path d="M14 30H86V110H14Z"></path><path d="M32 30V46H68V30"></path><path d="M36 110A14 14 0 0 1 64 110"></path></g><g stroke="#334155" stroke-width="5"><path d="M24 84 34 94M34 84 24 94"></path><circle cx="68" cy="58" r="6.5"></circle></g><g stroke="#3f5a1a" stroke-width="5"><path d="M33 80C38 62 46 54 58 52"></path><path d="M51 48 59 52 53 58"></path></g></svg>
+        </div>
+  )}
+  <div class="texto">
+    <span class="etiqueta">{nombreSeccion(a.seccion)}{tipos[a.tipo] && ` · ${tipos[a.tipo]}`}</span>
+    <h3><a href={`/articulos/${articulo.id}/`}>{a.titulo}</a></h3>
+    <span class="meta">{a.autor ?? 'Redacción'} · {fechaCorta(a.fecha)} · {lectura}</span>
+  </div>
+</article>
+<style>
+  .carta { overflow: hidden; display: flex; flex-direction: column; position: relative; transition: border-color .2s; }
+  .carta:hover { border-color: var(--acento); }
+  .foto { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; }
+  .vacia { background: var(--borde); display: flex; align-items: center; justify-content: center; }
+  .texto { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+  h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+</style>

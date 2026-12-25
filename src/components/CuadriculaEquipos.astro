@@ -1,0 +1,16 @@
+---
+import type { Equipo } from '../data/equipos';
+import Escudo from './Escudo.astro';
+interface Props { equipos: Equipo[] }
+const { equipos } = Astro.props;
+---
+<ul class="rejilla">
+  {equipos.map((e) => (
+    <li><a class="tarjeta eq" href={`/equipos/${e.slug}/`}><Escudo slug={e.slug} tam={44} /><span>{e.nombre}</span></a></li>
+  ))}
+</ul>
+<style>
+  .rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+  .eq { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; font-weight: 600; font-size: 15px; transition: border-color .2s, transform .2s; }
+  .eq:hover { color: inherit; transform: translateY(-2px); border-color: var(--acento); }
+</style>

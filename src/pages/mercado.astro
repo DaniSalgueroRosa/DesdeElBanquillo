@@ -1,0 +1,212 @@
+---
+// Movimientos de mercado: tres pestañas (Rumores · Fichajes · Noticias). Sin JavaScript se ven las tres, una debajo de otra, con enlaces a cada una.
+// Con JavaScript funcionan como pestañas (#rumores, #fichajes, #noticias) y el apartado Fichajes se puede filtrar.
+import Base from '../layouts/Base.astro';
+import TarjetaRumor from '../components/TarjetaRumor.astro';
+import TarjetaNoticiaPortada from '../components/TarjetaNoticiaPortada.astro';
+import EscudoLink from '../components/EscudoLink.astro';
+import { RUMORES, ACTUALIZADO_RUMORES, VENTANAS } from '../data/mercado-movimientos';
+import { NOTICIAS_PORTADA } from '../data/noticias-portada';
+import { movimientos, clubesConMercado, clubesSinMercado, origenMercado } from '../lib/mercado';
+import { POSICION, fechaLarga } from '../data/clubes/utils';
+import { equipo } from '../lib/datos';
+
+const rumores = [...RUMORES].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const noticias = NOTICIAS_PORTADA.filter((n) => n.mercado).sort((a, b) => b.fecha.localeCompare(a.fecha));
+const movs = movimientos();
+const altas = movs.filter((m) => m.tipo === 'alta').length;
+const bajas = movs.length - altas;
+const { fuente, actualizado } = origenMercado();
+const fecha = (iso: string) => fechaLarga(iso);
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+---
+<Base titulo="Movimientos de mercado" descripcion="Rumores, fichajes y noticias del mercado de los clubes de LALIGA EA SPORTS y LALIGA HYPERMOTION. Los rumores van siempre atribuidos y sin confirmar." noindex>
+  <section class="contenedor pagina">
+    <p class="etiqueta">Mercado</p>
+    <h1 class="titulo-pagina">Movimientos de mercado</h1>
+    <p class="subtitulo">Lo que se cuenta, lo que ya es oficial y lo que publicamos nosotros, separado en tres apartados.</p>
+
+    <div class="ventana tarjeta">
+      <div>
+        <p class="etiqueta">Mercado de invierno 2027</p>
+        <p class="fechas"><strong>{fecha(VENTANAS.invierno.abre)}</strong> <span>→</span> <strong>{fecha(VENTANAS.invierno.cierra)}</strong></p>
+        <p class="meta">Ambos días incluidos. Fuente: <a href={VENTANAS.fuente.url} target="_blank" rel="noopener noreferrer">{VENTANAS.fuente.nombre} ↗</a>. Las inscripciones oficiales se consultan allí.</p>
+      </div>
+      <p id="cuenta" class="cuenta" aria-live="polite"></p>
+    </div>
+
+    <nav class="pestanas" aria-label="Apartados del mercado">
+      <a href="#rumores" data-pestana="rumores"><span>Rumores</span><b>{rumores.length}</b></a>
+      <a href="#fichajes" data-pestana="fichajes"><span>Fichajes</span><b>{movs.length}</b></a>
+      <a href="#noticias" data-pestana="noticias"><span>Noticias</span><b>{noticias.length}</b></a>
+    </nav>
+
+    <section id="rumores" class="panel" aria-labelledby="t-rumores" data-panel="rumores">
+      <h2 id="t-rumores" class="titulo-seccion">Rumores</h2>
+      <p class="intro">Informaciones que cuentan otros medios y que <strong>ningún club ha confirmado</strong>. Cada una lleva el nombre de quien la publica y la fecha de su publicación. Si un club la desmiente o el fichaje se cierra, se marca o se retira; los fichajes oficiales pasan a «Fichajes».</p>
+      {rumores.length === 0
+        ? <p class="vacio">No hay rumores publicados ahora mismo.</p>
+        : <div class="malla">{rumores.map((r) => <TarjetaRumor rumor={r} />)}</div>}
+      <details class="como">
+        <summary>Cómo tratamos los rumores</summary>
+        <ul>
+          <li>Solo se cuentan como «según [medio]» y con palabras propias; nunca como un hecho.</li>
+          <li>Se indica la fecha de la fuente y, si hay informaciones contradictorias, se avisa en la propia tarjeta.</li>
+          <li>No se publican rumores sobre salud, vida privada ni menores.</li>
+          <li>Sin cifras ni cuotas de apuestas.</li>
+        </ul>
+      </details>
+      <p class="meta pie-panel">Lista revisada el {fecha(ACTUALIZADO_RUMORES)}. Rumores añadidos a mano por el equipo.</p>
+    </section>
+
+    <section id="fichajes" class="panel" aria-labelledby="t-fichajes" data-panel="fichajes">
+      <h2 id="t-fichajes" class="titulo-seccion">Fichajes</h2>
+      <p class="intro">Altas y bajas ya producidas en el mercado de verano 2026 (del {fecha(VENTANAS.verano.abre)} al {fecha(VENTANAS.verano.cierra)}), reunidas desde las fichas de los clubes: <strong>{altas} altas y {bajas} bajas en {clubesConMercado.length} clubes</strong> de LALIGA EA SPORTS. Incluye regresos y finales de cesión. El mercado de invierno aún no se ha abierto.</p>
+
+      <form class="filtros" role="search" aria-label="Filtrar movimientos" onsubmit="return false">
+        <label class="campo"><span>Club</span>
+          <select id="f-club">
+            <option value="">Todos los clubes</option>
+            {clubesConMercado.map((e) => <option value={e.slug}>{e.nombre}</option>)}
+          </select>
+        </label>
+        <label class="campo"><span>Jugador</span><input id="f-q" type="search" placeholder="Buscar por nombre" autocomplete="off" /></label>
+        <fieldset class="tipos"><legend class="solo-lectores">Tipo de movimiento</legend>
+          <label><input type="radio" name="f-tipo" value="" checked /><span>Todos</span></label>
+          <label><input type="radio" name="f-tipo" value="alta" /><span>Altas</span></label>
+          <label><input type="radio" name="f-tipo" value="baja" /><span>Bajas</span></label>
+        </fieldset>
+      </form>
+      <p id="f-estado" class="meta" aria-live="polite"></p>
+
+      <ul class="movs" id="movs">
+        {movs.map((m) => (
+          <li class="mov" data-club={m.slug} data-tipo={m.tipo} data-t={norm(`${m.nombre} ${m.club} ${equipo(m.slug).nombre}`)}>
+            <div class="mov__cuerpo">
+              <span class:list={['pildora', m.tipo === 'alta' ? 'pildora--alta' : 'pildora--baja']}>{m.tipo === 'alta' ? 'Alta' : 'Baja'}</span>
+              <b class="mov__nombre">{m.nombre}</b>
+              <span class="mov__det">{m.posicion ? POSICION[m.posicion].una + ' · ' : ''}{m.tipo === 'alta' ? 'Desde' : 'A'} {m.club}{m.detalle ? ` · ${m.detalle}` : ''}</span>
+            </div>
+            <EscudoLink slug={m.slug} tam={26} nombre clase="mov__club" />
+          </li>
+        ))}
+      </ul>
+
+      {clubesSinMercado.length > 0 && (
+        <p class="vacio sin">
+          <strong>Pendiente de datos verificados:</strong> {clubesSinMercado.map((e) => e.nombre).join(', ')}. No hay todavía una fuente citable de altas y bajas de estos clubes (los 22 de LALIGA HYPERMOTION).
+        </p>
+      )}
+      <p class="meta pie-panel">
+        {actualizado && <>Cargado el {fecha(actualizado)}. </>}{fuente ?? ''}
+        {' '}Las altas y bajas oficiales se inscriben en <a href={VENTANAS.fuente.url} target="_blank" rel="noopener noreferrer">laliga.com/fichajes ↗</a>.
+      </p>
+    </section>
+
+    <section id="noticias" class="panel" aria-labelledby="t-noticias" data-panel="noticias">
+      <h2 id="t-noticias" class="titulo-seccion">Noticias</h2>
+      <p class="intro">Noticias de mercado seleccionadas por Desde el banquillo: cada resumen está redactado con palabras propias y enlaza a la fuente original.</p>
+      {noticias.length === 0
+        ? <p class="vacio">Las noticias de mercado aparecerán aquí cuando el equipo las publique.</p>
+        : <div class="malla">{noticias.map((n) => <TarjetaNoticiaPortada noticia={n} />)}</div>}
+    </section>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ abre: VENTANAS.invierno.abre, cierra: VENTANAS.invierno.cierra }}>
+  (function () {
+    /* Cuenta atrás de la ventana de invierno (hora de España, mediodía como referencia). */
+    var el = document.getElementById('cuenta');
+    if (el) {
+      var dia = 86400000, hoy = new Date();
+      var d0 = new Date(abre + 'T00:00:00+01:00'), d1 = new Date(cierra + 'T23:59:59+01:00');
+      if (hoy < d0) { var n = Math.ceil((d0 - hoy) / dia); el.textContent = n === 1 ? 'Abre mañana' : 'Faltan ' + n + ' días para que abra'; }
+      else if (hoy <= d1) { var m = Math.ceil((d1 - hoy) / dia); el.textContent = m === 1 ? 'Último día de mercado' : 'Quedan ' + m + ' días de mercado'; }
+      else el.textContent = 'Mercado cerrado';
+    }
+
+    /* Pestañas: sin JavaScript se ven las tres; con él, solo la elegida. */
+    var enlaces = [].slice.call(document.querySelectorAll('[data-pestana]'));
+    var paneles = [].slice.call(document.querySelectorAll('[data-panel]'));
+    var nombres = enlaces.map(function (a) { return a.getAttribute('data-pestana'); });
+    function mostrar(id, mover) {
+      if (nombres.indexOf(id) < 0) id = 'rumores';
+      paneles.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
+      enlaces.forEach(function (a) {
+        var on = a.getAttribute('data-pestana') === id;
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      if (mover) { try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+    }
+    document.documentElement.classList.add('con-js');
+    enlaces.forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); mostrar(a.getAttribute('data-pestana'), true); });
+    });
+    mostrar(location.hash.replace('#', ''), false);
+    window.addEventListener('hashchange', function () { mostrar(location.hash.replace('#', ''), false); });
+
+    /* Filtros de Fichajes. */
+    var club = document.getElementById('f-club'), q = document.getElementById('f-q'), estado = document.getElementById('f-estado');
+    var filas = [].slice.call(document.querySelectorAll('#movs .mov'));
+    function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function filtrar() {
+      var c = club.value, t = (document.querySelector('input[name="f-tipo"]:checked') || {}).value || '', txt = norm(q.value.trim());
+      var n = 0;
+      filas.forEach(function (f) {
+        var ok = (!c || f.getAttribute('data-club') === c) && (!t || f.getAttribute('data-tipo') === t) && (!txt || f.getAttribute('data-t').indexOf(txt) >= 0);
+        f.hidden = !ok; if (ok) n++;
+      });
+      estado.textContent = n === filas.length ? '' : (n === 0 ? 'Ningún movimiento coincide con el filtro.' : n + ' de ' + filas.length + ' movimientos');
+    }
+    club.addEventListener('change', filtrar);
+    q.addEventListener('input', filtrar);
+    [].forEach.call(document.querySelectorAll('input[name="f-tipo"]'), function (r) { r.addEventListener('change', filtrar); });
+  })();
+</script>
+
+<style>
+  .pagina { padding-bottom: 24px; }
+  .ventana { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 22px; margin-bottom: 24px; }
+  .ventana p { margin: 0; }
+  .fechas { font-family: var(--marca); font-size: clamp(26px, 4vw, 36px); letter-spacing: .03em; line-height: 1.1; margin: 4px 0 6px !important; }
+  .fechas span { color: var(--acento); margin: 0 6px; }
+  .ventana a { color: var(--acento); }
+  .cuenta { font-weight: 600; color: var(--acento); }
+  .pestanas { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; border-bottom: 1px solid var(--borde); }
+  .pestanas a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; text-decoration: none; font-family: var(--marca); font-size: 24px; letter-spacing: .04em; border-bottom: 3px solid transparent; color: var(--texto-2); }
+  .pestanas a b { font-family: var(--cuerpo); font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--tarjeta); border: 1px solid var(--borde); letter-spacing: 0; }
+  .pestanas a[aria-current='page'] { color: var(--texto); border-bottom-color: var(--acento); }
+  .panel { padding-top: 8px; margin-bottom: 40px; }
+  .panel[hidden] { display: none; }
+  :global(html:not(.con-js)) .panel { border-top: 1px solid var(--borde); margin-top: 24px; padding-top: 24px; }
+  .intro { max-width: 78ch; color: var(--texto-2); margin: 0 0 20px; }
+  .malla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  .malla > * { animation: entrar .7s ease both; }
+  .como { margin-top: 20px; max-width: 78ch; color: var(--texto-2); font-size: 14px; }
+  .como summary { cursor: pointer; font-weight: 600; color: var(--texto); min-height: 44px; display: flex; align-items: center; }
+  .como ul { margin: 4px 0 0; padding-left: 20px; }
+  .pie-panel { margin: 20px 0 0; max-width: 90ch; }
+  .pie-panel a { color: var(--acento); }
+  .filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 8px; }
+  .campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--texto-2); }
+  .campo select, .campo input { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #334155; background: var(--tarjeta); color: var(--texto); font: inherit; font-size: 15px; min-width: 200px; }
+  .tipos { display: flex; gap: 6px; border: 0; margin: 0; padding: 0; }
+  .tipos label { position: relative; }
+  .tipos input { position: absolute; opacity: 0; inset: 0; }
+  .tipos span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #334155; background: var(--tarjeta); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .tipos input:checked + span { background: var(--acento); color: var(--noche); border-color: var(--acento); }
+  .tipos input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .movs { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+  .mov { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; }
+  .mov[hidden] { display: none; }
+  .mov__cuerpo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mov__nombre { font-size: 16px; }
+  .mov__det { font-size: 13px; color: var(--apagado); }
+  .pildora { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; }
+  .pildora--alta { background: #14532d; color: #bbf7d0; }
+  .pildora--baja { background: #7f1d1d; color: #fecaca; }
+  :global(.mov__club) { flex: none; font-size: 13px; max-width: 46%; text-align: right; flex-direction: row-reverse; }
+  .sin { margin-top: 20px; }
+  @media (max-width: 520px) { .campo select, .campo input { min-width: 0; width: 100%; } .campo { flex: 1 1 100%; } }
+</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/juegos.css';
+import { preguntasQuiz, clubesJuego, jugadoresJuego, modosMom } from '../../lib/juegos';
+import { clubesConQuiz } from '../../lib/quizClub';
+const nq = preguntasQuiz().length, nc = clubesJuego().length, nj = jugadoresJuego().length, nm = modosMom().filter((m) => m.items.length >= 6).length, nqc = clubesConQuiz().length;
+const juegos = [
+  { href: '/juegos/quiz/', t: 'Quiz', d: `Preguntas de opción múltiple sobre estadios, ciudades, fundación, apodos, entrenadores, goleadores, dorsales y palmarés. Reto diario cada día.`, n: `${nq} preguntas` },
+  { href: '/juegos/quiz/#clubes', t: 'Quiz por club', d: 'Preguntas propias de cada club: historia, estadio, palmarés, goleadores y plantilla. Elige el tuyo y mira cuánto sabes.', n: `${nqc} clubes` },
+  { href: '/juegos/mas-o-menos/', t: 'Más o menos', d: 'Compara aforos, títulos, goles del máximo goleador y años de fundación. Encadena aciertos y bate tu racha.', n: `${nm} modos` },
+  { href: '/juegos/adivina-el-club/', t: 'Adivina el club', d: 'Seis pistas, de la más difícil a la más fácil: competición, fundación, ciudad, apodos, estadio y entrenador.', n: `${nc} clubes` },
+  { href: '/juegos/adivina-el-jugador/', t: 'Adivina el jugador', d: 'Posición, nacionalidad, edad, dorsal, procedencia y, al final, su club. Cada fallo, una pista más.', n: `${nj} jugadores` },
+];
+---
+<Base titulo="Juegos de fútbol" descripcion="Quiz y minijuegos de fútbol sobre los clubes de LALIGA EA SPORTS y LALIGA HYPERMOTION: preguntas, comparaciones y adivinanzas con reto diario." noindex>
+  <section class="contenedor pagina">
+    <p class="etiqueta">Juegos</p>
+    <h1 class="titulo-pagina">Juegos de fútbol</h1>
+    <p class="subtitulo">Quiz, quiz por club y minijuegos con los datos de las fichas de los 42 clubes. Sin registro ni apuestas: se juega por el gusto de saber más.</p>
+    <div class="jg-malla">
+      {juegos.map((j) => (
+        <a class="tarjeta jg-tarjeta" href={j.href}>
+          <span class="etiqueta">{j.n}</span>
+          <h2>{j.t}</h2>
+          <p>{j.d}</p>
+          <span class="enlace-mas">Jugar →</span>
+        </a>
+      ))}
+    </div>
+    <p class="meta">Las preguntas se generan solo con datos que las fichas de los clubes tienen verificados: si un dato está «pendiente», no se usa. Tus récords se guardan únicamente en este navegador.</p>
+  </section>
+</Base>

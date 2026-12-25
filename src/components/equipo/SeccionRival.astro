@@ -1,0 +1,63 @@
+---
+// Rival histórico: cara a cara entre los dos clubes con los datos de sus fichas. El balance de enfrentamientos
+// directos no se muestra hasta tener una fuente verificada.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { fichaDe } from '../../data/clubes';
+import { equipo } from '../../lib/datos';
+import { totalTitulos } from '../../lib/derivados';
+import { fechaLarga, numero } from '../../data/clubes/utils';
+import Escudo from '../Escudo.astro';
+interface Props { slug: string; nombre: string; ficha: FichaClub }
+const { slug, nombre, ficha } = Astro.props;
+const rival = ficha.rival ? equipo(ficha.rival) : null;
+const fr = rival ? fichaDe(rival.slug) : null;
+const filas = (f: FichaClub): (string | undefined)[] => {
+  const t = totalTitulos(f);
+  const top = [...(f.goleadores ?? [])].sort((a, b) => b.goles - a.goles)[0];
+  return [
+    f.fundacion ? fechaLarga(f.fundacion) : undefined,
+    f.ciudad,
+    f.estadio?.nombre,
+    f.estadio?.capacidad ? numero(f.estadio.capacidad) : undefined,
+    t > 0 ? String(t) : undefined,
+    top ? `${top.nombre} (${top.golesTexto ?? top.goles})` : undefined,
+  ];
+};
+const etiquetas = ['Fundación', 'Ciudad', 'Estadio', 'Capacidad', 'Títulos oficiales*', 'Máximo goleador histórico'];
+const a = filas(ficha), b = fr ? filas(fr) : [];
+---
+<section id="rival" class="eq-sec" aria-labelledby="t-rival">
+  <div class="eq-sec__cab"><div><h2 id="t-rival">Rival histórico</h2><p class="eq-sec__sub">El gran rival de {nombre}, cara a cara con los datos de las dos fichas.</p></div></div>
+  {!rival
+    ? <p class="eq-vacio">El rival histórico de {nombre} se indicará cuando haya datos verificados.</p>
+    : <>
+      <div class="eq-card eq-vs">
+        <div class="eq-vs__cab">
+          <span class="eq-vs__club"><Escudo slug={slug} tam={72} /><b>{nombre}</b></span>
+          <span class="eq-vs__vs" aria-hidden="true">VS</span>
+          <a class="eq-vs__club" href={`/equipos/${rival.slug}/`} aria-label={`Ir a la página de ${rival.nombre}`}><Escudo slug={rival.slug} tam={72} /><b>{rival.nombre}</b></a>
+        </div>
+        <div class="eq-tabla eq-tabla--vs">
+          <table>
+            <caption class="sr">Comparación entre {nombre} y {rival.nombre}</caption>
+            <thead><tr><th scope="col"><span class="sr">Dato</span></th><th scope="col">{nombre}</th><th scope="col">{rival.nombre}</th></tr></thead>
+            <tbody>
+              {etiquetas.map((t, i) => (
+                <tr>
+                  <th scope="row">{t}</th>
+                  <td class={a[i] ? undefined : 'eq-pend'}>{a[i] ?? 'Pendiente'}</td>
+                  <td class={b[i] ? undefined : 'eq-pend'}>{b[i] ?? 'Pendiente'}</td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Balance directo</th>
+                <td colspan="2" class="eq-pend">Pendiente de datos verificados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="eq-nota-pie" style="margin-bottom:14px">*Títulos oficiales en Liga, Copa, Supercopa y competiciones europeas e internacionales, según el palmarés de cada ficha.</p>
+        <a class="eq-boton" href={`/equipos/${rival.slug}/`}>Ver la página de {rival.nombre}</a>
+      </div>
+    </>}
+</section>

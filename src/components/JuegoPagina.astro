@@ -1,0 +1,39 @@
+---
+// Estructura común de las páginas de juego: título, reglas, caja de juego (la rellena el script) y nota sobre los datos.
+import Base from '../layouts/Base.astro';
+import '../styles/juegos.css';
+import { DATOS_AL } from '../lib/juegos';
+import { fechaLarga } from '../data/clubes/utils';
+import Escudo from './Escudo.astro';
+interface Props { titulo: string; descripcion: string; subtitulo: string; script: string; datos: unknown; datosCats?: unknown; reglas: string[]; /** Slug de un club: muestra su escudo junto al título. */ escudo?: string; /** Migas de pan; por defecto solo «Juegos de fútbol». */ migas?: { href: string; t: string }[] }
+const { titulo, descripcion, subtitulo, script, datos, datosCats, reglas, escudo, migas = [{ href: '/juegos/', t: 'Juegos de fútbol' }] } = Astro.props;
+---
+<Base titulo={`${titulo} · Juegos`} descripcion={descripcion} noindex>
+  <section class="contenedor pagina">
+    <p class="etiqueta">{migas.map((m, i) => <>{i > 0 && ' / '}<a href={m.href}>{m.t}</a></>)}</p>
+    {escudo
+      ? <div class="jg-cab-club"><Escudo slug={escudo} tam={72} alt /><h1 class="titulo-pagina">{titulo}</h1></div>
+      : <h1 class="titulo-pagina">{titulo}</h1>}
+    <p class="subtitulo">{subtitulo}</p>
+
+    <div class="jg-reglas">
+      <strong>Cómo se juega</strong>
+      <ul>{reglas.map((r) => <li>{r}</li>)}</ul>
+    </div>
+
+    <p class="vacio jg-sin-js">Este juego necesita JavaScript. Actívalo en tu navegador para jugar.</p>
+    <div id="jg-juego" class="jg-caja" tabindex="-1"></div>
+    <p id="jg-anuncio" class="jg-solo-lectores" role="status" aria-live="polite"></p>
+
+    <div class="jg-extra"><slot /></div>
+
+    <p class="jg-nota">Los datos salen de las fichas de los clubes de Desde el banquillo, con la información disponible a {fechaLarga(DATOS_AL)}. Las fichas están en revisión y pueden contener errores: si ves alguno, <a href="/colabora/">cuéntanoslo</a>. Tus récords se guardan solo en este navegador.</p>
+  </section>
+  <img data-escudo-base src="/escudos/barcelona.png" alt="" width="1" height="1" hidden />
+  <a data-ficha-base href="/equipos/barcelona/" hidden tabindex="-1" aria-hidden="true">Barcelona</a>
+  <script type="application/json" id="jg-datos" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+  {datosCats !== undefined && <script type="application/json" id="jg-cats" set:html={JSON.stringify(datosCats)} />}
+  <script is:inline>document.documentElement.classList.add('con-js-juego');</script>
+  <script is:inline src="/js/juegos-comun.js"></script>
+  <script is:inline src={`/js/${script}.js`}></script>
+</Base>

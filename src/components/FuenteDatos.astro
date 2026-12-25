@@ -1,0 +1,29 @@
+---
+// Atribución de los datos de partidos y clasificación (Wikipedia, CC BY-SA 4.0). Solo sale con datos reales.
+import { datosReales, fuenteDatos, hayProvisionales } from '../lib/datos';
+interface Props { comp?: string }
+const { comp } = Astro.props;
+const paginas = (fuenteDatos?.paginas ?? []).filter((p) => !comp || p.competicion === comp);
+const fecha = (iso: string) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date(iso));
+---
+{datosReales && fuenteDatos && paginas.length > 0 && (
+  <>
+  <p class="fuente-datos">
+    Fuente de partidos y clasificación:{' '}
+    {paginas.map((p, i) => (
+      <>{i > 0 && ' · '}<a href={`${p.url}?oldid=${p.revision}`} rel="noopener">{p.titulo.replace(/_/g, ' ')}</a>{`, versión del ${fecha(p.ts)}`}</>
+    ))}
+    {' '}({fuenteDatos.nombre}, licencia{' '}<a href={fuenteDatos.licenciaUrl} rel="license noopener">{fuenteDatos.licencia}</a>).
+    {' '}Solo figuran los partidos con fecha y hora confirmadas; pueden cambiar.
+  </p>
+  {hayProvisionales && (
+    <p class="fuente-datos">
+      Los partidos en juego, al descanso o marcados como provisionales salen de Highlightly (<a href="https://highlightly.net" rel="noopener">highlightly.net</a>) y se confirman cada noche con la fuente anterior.
+    </p>
+  )}
+  </>
+)}
+<style>
+  .fuente-datos { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--fd-color, var(--apagado)); }
+  .fuente-datos a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>

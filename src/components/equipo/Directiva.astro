@@ -1,0 +1,43 @@
+---
+// Directiva y cuerpo técnico. Sin fotografías: solo nombre y cargo. Lo que no está en la ficha se marca como pendiente.
+import type { FichaClub } from '../../data/clubes/tipos';
+import { iniciales } from '../../data/clubes/utils';
+interface Props { nombre: string; ficha: FichaClub }
+const { nombre, ficha } = Astro.props;
+const principales: { cargo: string; valor?: string; nota?: string }[] = [
+  { cargo: 'Presidente', valor: ficha.presidente },
+  { cargo: 'Director deportivo', valor: ficha.directorDeportivo },
+  { cargo: 'Entrenador', valor: ficha.entrenador?.nombre, nota: ficha.entrenador?.nota },
+];
+const directiva = ficha.directiva ?? [];
+const staff = ficha.cuerpoTecnico ?? [];
+---
+<section id="directiva" class="eq-sec" aria-labelledby="t-directiva">
+  <div class="eq-sec__cab"><div><h2 id="t-directiva">Directiva y cuerpo técnico</h2><p class="eq-sec__sub">Quién dirige {nombre} dentro y fuera del campo.</p></div></div>
+  <ul class="eq-personas">
+    {principales.map((p) => (
+      <li class="eq-card eq-persona">
+        <span class="eq-mini eq-mini--grande" aria-hidden="true">{p.valor ? iniciales(p.valor) : '?'}</span>
+        <div>
+          <span class="eq-etiqueta">{p.cargo}</span>
+          {p.valor ? <h3>{p.valor}</h3> : <h3 class="eq-pend">Pendiente de datos verificados</h3>}
+          {p.nota && <p>{p.nota}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="eq-dos" style="margin-top:18px">
+    <div class="eq-card">
+      <h3 style="margin-top:0">Consejo de administración</h3>
+      {directiva.length > 0
+        ? <ul class="eq-cargos">{directiva.map((d) => <li><b>{d.nombre}</b><span>{d.cargo}</span></li>)}</ul>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span></p>}
+    </div>
+    <div class="eq-card">
+      <h3 style="margin-top:0">Resto del cuerpo técnico</h3>
+      {staff.length > 0
+        ? <ul class="eq-cargos">{staff.map((d) => <li><b>{d.nombre}</b><span>{d.cargo}</span></li>)}</ul>
+        : <p class="eq-pend-bloque"><span class="eq-chip">Pendiente de datos verificados</span></p>}
+    </div>
+  </div>
+</section>

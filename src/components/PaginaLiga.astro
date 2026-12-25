@@ -1,0 +1,199 @@
+---
+// Plantilla de página de competición con la identidad oficial de LALIGA:
+// tinta #00001B, grises #26263D, #47475B, #D6D6DB sobre blanco y el color de cada división.
+import Base from '../layouts/Base.astro';
+import Escudo from './Escudo.astro';
+import EscudoLink from './EscudoLink.astro';
+import FuenteDatos from './FuenteDatos.astro';
+import { competicion, resultados, proximos, clasificacion, equiposDe, equipo, fechaCorta, datosReales } from '../lib/datos';
+interface Zona { clase: string; nombre: string; color: string; texto: string; desde: number; hasta: number }
+interface Props { slug: string; acento: string; acentoOsc: string; acentoSuave: string; sobreAcento?: string; zonas: Zona[]; notaZonas: string }
+const { slug, acento, acentoOsc, acentoSuave, sobreAcento = '#ffffff', zonas, notaZonas } = Astro.props;
+const c = competicion(slug)!;
+const tabla = clasificacion(c.slug);
+const prox = proximos(c.slug).slice(0, 6);
+const res = resultados(c.slug).slice(0, 6);
+const equipos = equiposDe(c.slug);
+const zona = (pos: number) => zonas.find((z) => pos >= z.desde && pos <= z.hasta)?.clase ?? '';
+const partidosTotales = c.plazas * (c.plazas - 1);
+const cifras = [
+  { n: String(c.plazas), t: 'Clubes' },
+  { n: String(c.jornadas), t: 'Jornadas' },
+  { n: String(partidosTotales), t: 'Partidos' },
+  { n: '26/27', t: 'Temporada' },
+];
+const varsZonas = zonas.map((z) => `--z-${z.clase}:${z.color};--zt-${z.clase}:${z.texto}`).join(';');
+---
+
+<Base titulo={c.nombre} descripcion={`${c.lema}: clasificación, partidos y los ${c.plazas} equipos de ${c.nombre} 2026-27.`}>
+  <div class="ll" style={`--coral:${acento};--coral-osc:${acentoOsc};--suave:${acentoSuave};--sobre:${sobreAcento};${varsZonas}`}>
+    <section class="cabeza">
+      <div class="contenedor dentro">
+        <div class="titular">
+          <p class="antetitulo">{c.lema}</p>
+          <h1><img class="logo" src={c.logo} alt={c.nombre} height="92" /></h1>
+          <nav class="saltos" aria-label="En esta página">
+            <a href="#clasificacion">Clasificación</a>
+            <a href="#partidos">Partidos</a>
+            <a href="#equipos">Equipos</a>
+          </nav>
+        </div>
+        <ul class="escudos-cabeza" aria-label="Algunos clubes">
+          {equipos.slice(0, 12).map((e) => <li><EscudoLink slug={e.slug} tam={52} /></li>)}
+        </ul>
+      </div>
+      <span class="franja" aria-hidden="true"></span>
+    </section>
+
+    <section class="cifras" aria-label="La competición en cifras">
+      <ul class="contenedor">
+        {cifras.map((x) => <li><span class="num">{x.n}</span><span class="txt">{x.t}</span></li>)}
+      </ul>
+    </section>
+
+    <div class="contenedor cuerpo">
+      <section id="clasificacion" class="bloque-ll">
+        <div class="cabeza-ll">
+          <h2>Clasificación</h2>
+          {!datosReales && <span class="ejemplo">Datos de ejemplo</span>}
+        </div>
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="c-pos">Pos</th><th scope="col">Club</th>
+                <th scope="col" class="c-pts">Pts</th><th scope="col">PJ</th><th scope="col">PG</th><th scope="col">PE</th><th scope="col">PP</th>
+                <th scope="col" class="opc">GF</th><th scope="col" class="opc">GC</th><th scope="col" class="opc">DG</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tabla.map((f) => (
+                <tr class={zona(f.pos) || undefined} style={zona(f.pos) ? `--zc:var(--z-${zona(f.pos)});--zct:var(--zt-${zona(f.pos)})` : undefined}>
+                  <td class="c-pos"><span class="pos">{f.pos}</span></td>
+                  <td><a class="club" href={`/equipos/${f.slug}/`}><Escudo slug={f.slug} tam={26} /><span>{equipo(f.slug).nombre}</span></a></td>
+                  <td class="c-pts">{f.pts}</td><td>{f.pj}</td><td>{f.g}</td><td>{f.e}</td><td>{f.p}</td>
+                  <td class="opc">{f.gf}</td><td class="opc">{f.gc}</td><td class="opc">{f.gf - f.gc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul class="leyenda">
+          {zonas.map((z) => <li style={`--c:${z.color}`}>{z.nombre}</li>)}
+        </ul>
+        <p class="nota">{notaZonas}</p>
+        <FuenteDatos comp={c.slug} />
+      </section>
+
+      <section id="partidos" class="bloque-ll">
+        <div class="cabeza-ll">
+          <h2>Próximos partidos</h2>
+          {!datosReales && <span class="ejemplo">Datos de ejemplo</span>}
+        </div>
+        <ul class="partidos">
+          {prox.map((p) => (
+            <li>
+              <div class="partido">
+                <a class="cubre" href={`/partido/${p.id}/`} aria-label={`Ver el partido ${equipo(p.local).nombre} contra ${equipo(p.visitante).nombre}`}></a>
+                <span class="cuando">{fechaCorta(p.fecha)}</span>
+                <span class="lado"><EscudoLink slug={p.local} tam={40} /><span>{equipo(p.local).nombre}</span></span>
+                <span class="vs">VS</span>
+                <span class="lado"><EscudoLink slug={p.visitante} tam={40} /><span>{equipo(p.visitante).nombre}</span></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <h2 class="sub">Últimos resultados</h2>
+        {res.length === 0
+          ? <p class="vacio-ll">Los resultados aparecerán aquí cuando se jueguen los partidos.</p>
+          : <ul class="partidos">{res.map((p) => <li><div class="partido"><a class="cubre" href={`/partido/${p.id}/`} aria-label={`Ver el partido ${equipo(p.local).nombre} contra ${equipo(p.visitante).nombre}`}></a><span class="cuando">{fechaCorta(p.fecha)}</span><span class="lado"><EscudoLink slug={p.local} tam={40} /><span>{equipo(p.local).nombre}</span></span><span class="vs">{p.golesLocal} - {p.golesVisitante}</span><span class="lado"><EscudoLink slug={p.visitante} tam={40} /><span>{equipo(p.visitante).nombre}</span></span></div></li>)}</ul>}
+      </section>
+
+      <section id="equipos" class="bloque-ll">
+        <div class="cabeza-ll"><h2>Los {c.plazas} clubes</h2></div>
+        <ul class="clubes">
+          {equipos.map((e) => (
+            <li><a href={`/equipos/${e.slug}/`}><Escudo slug={e.slug} tam={72} alt /><span>{e.nombre}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+<style>
+  .ll {
+    --coral: #ff4b44; --coral-osc: #e5433d; --tinta: #00001b;
+    --g7: #26263d; --g6: #47475b; --g3: #d6d6db; --fondo: #f4f4f6; --fd-color: #47475b;
+    background: var(--fondo); color: var(--tinta);
+  }
+  .ll a { color: inherit; }
+  .ll a:hover { color: var(--coral-osc); }
+  .ll :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  /* Cabecera blanca con el logo oficial */
+  .cabeza { position: relative; overflow: hidden; background: #fff; border-top: 6px solid var(--coral); }
+  .dentro { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding-top: 40px; padding-bottom: 44px; }
+  .titular { position: relative; z-index: 1; animation: entrar .7s ease both; }
+  .antetitulo { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--g6); }
+  h1 { margin: 8px 0 28px; line-height: 0; }
+  .logo { height: clamp(52px, 8vw, 88px); width: auto; }
+  .saltos { display: flex; flex-wrap: wrap; gap: 10px; }
+  .saltos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .saltos a:hover { background: var(--coral); color: var(--sobre); }
+  .escudos-cabeza { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 52px); gap: 14px 18px; }
+  .escudos-cabeza li { animation: aparecer .6s ease both; }
+  .escudos-cabeza li:nth-child(n+7) { animation-delay: .15s; }
+  .franja { position: absolute; right: -8%; top: 0; bottom: 0; width: 46%; background: linear-gradient(100deg, transparent 0 18%, color-mix(in srgb, var(--coral) 10%, transparent) 18% 52%, color-mix(in srgb, var(--coral) 18%, transparent) 52% 100%); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; }
+  @media (max-width: 760px) { .escudos-cabeza { grid-template-columns: repeat(6, 40px); gap: 10px; } .escudos-cabeza :global(img) { width: 40px; height: 40px; } .franja { width: 70%; opacity: .6; } }
+
+  /* Banda de cifras en tinta */
+  .cifras { background: var(--tinta); color: #fff; }
+  .cifras ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 620px) { .cifras ul { grid-template-columns: repeat(2, 1fr); } .cifras li:nth-child(3) { border-left: 0; padding-left: 0; } }
+  .cifras li { display: flex; flex-direction: column; padding: 20px 0 18px; border-left: 1px solid var(--g7); padding-left: 20px; }
+  .cifras li:first-child { border-left: 0; padding-left: 0; }
+  .num { font-family: var(--marca); font-size: 44px; line-height: 1; color: var(--coral); letter-spacing: .02em; }
+  .txt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--g3); }
+
+  .cuerpo { padding-top: 8px; padding-bottom: 56px; }
+  .bloque-ll { margin-top: 44px; }
+  .cabeza-ll { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+  .cabeza-ll h2, .sub { margin: 0; font-family: var(--marca); font-weight: 400; font-size: 38px; letter-spacing: .02em; line-height: 1; position: relative; padding-left: 16px; }
+  .cabeza-ll h2::before, .sub::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 6px; width: 6px; background: var(--coral); }
+  .sub { font-size: 30px; margin: 36px 0 16px; }
+  .ejemplo { padding: 3px 10px; border: 1px dashed var(--g6); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--g6); }
+
+  /* Tabla */
+  .tabla { overflow-x: auto; background: #fff; border: 1px solid var(--g3); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { padding: 12px 10px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--g6); border-bottom: 2px solid var(--tinta); white-space: nowrap; }
+  th:nth-child(2) { text-align: left; }
+  td { padding: 8px 10px; text-align: center; border-top: 1px solid var(--g3); white-space: nowrap; color: var(--g7); }
+  tbody tr:hover { background: #fafafb; }
+  .c-pos { width: 56px; }
+  .pos { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; font-weight: 700; color: var(--tinta); }
+  tr[class] .pos { background: var(--zc); color: var(--zct); }
+  .club { display: flex; align-items: center; gap: 10px; text-align: left; font-weight: 600; color: var(--tinta); text-decoration: none; min-height: 32px; }
+  .c-pts { font-weight: 800; font-size: 15px; color: var(--tinta); }
+  @media (max-width: 620px) { .opc { display: none; } }
+  .leyenda { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--g6); }
+  .leyenda li { display: flex; align-items: center; gap: 8px; }
+  .leyenda li::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .nota { margin: 8px 0 0; font-size: 12px; color: var(--g6); }
+
+  /* Partidos */
+  .partidos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+  .cubre { position: absolute; inset: 0; z-index: 1; }
+  .partido { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 10px 12px; padding: 14px 16px 16px; background: #fff; border: 1px solid var(--g3); border-radius: 8px; text-decoration: none; overflow: hidden; transition: transform .2s, border-color .2s; }
+  .partido::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--coral); }
+  .partido:hover { transform: translateY(-2px); border-color: var(--coral); color: inherit; }
+  .cuando { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--g6); }
+  .lado { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 14px; font-weight: 600; color: var(--tinta); }
+  .vs { font-family: var(--marca); font-size: 26px; color: var(--coral-osc); letter-spacing: .04em; }
+  .vacio-ll { margin: 0; padding: 18px 20px; background: #fff; border: 1px dashed var(--g3); border-radius: 8px; color: var(--g6); }
+
+  /* Clubes */
+  .clubes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .clubes a { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 12px 18px; background: #fff; border: 1px solid var(--g3); border-bottom: 3px solid transparent; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .clubes a:hover { transform: translateY(-3px); border-bottom-color: var(--coral); box-shadow: 0 10px 24px rgba(0,0,27,.08); color: var(--tinta); }
+</style>

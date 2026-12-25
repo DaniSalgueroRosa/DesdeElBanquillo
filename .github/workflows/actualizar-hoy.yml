@@ -1,0 +1,35 @@
+name: Actualizar partidos (inicio, descanso y final)
+on:
+  schedule:
+    # Cada 15 minutos entre las 10:00 y las 22:45 UTC (11:00-23:45 en Madrid en invierno, 12:00-00:45 en verano).
+    # Fuera de la ventana de un partido el script termina sin gastar peticiones de la API.
+    - cron: '*/15 10-22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: datos-partidos
+  cancel-in-progress: false
+jobs:
+  hoy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Mirar los partidos de hoy en Highlightly
+        run: node scripts/actualizar-hoy.mjs
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+      - name: Publicar si hay cambios (inicio, descanso o final)
+        run: |
+          if ! git diff --quiet -- src/data/partidos.json src/data/provisional.json; then
+            git config user.name "datos-bot"
+            git config user.email "datos-bot@users.noreply.github.com"
+            git add src/data/partidos.json src/data/provisional.json
+            git commit -F _api-cache/commit-msg.txt
+            git pull --rebase
+            git push
+          fi

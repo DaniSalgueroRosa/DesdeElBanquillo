@@ -1,0 +1,38 @@
+---
+interface Props { titulo: string; url: string }
+const { titulo, url } = Astro.props;
+const texto = encodeURIComponent(`${titulo} ${url}`);
+const enlaceX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(titulo)}&url=${encodeURIComponent(url)}`;
+---
+<div class="compartir" data-url={url}>
+  <span class="meta">Compartir</span>
+  <a href={`https://wa.me/?text=${texto}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href={enlaceX} target="_blank" rel="noopener noreferrer">X</a>
+  <button type="button" class="copiar">Copiar enlace</button>
+  <span class="aviso meta" role="status" aria-live="polite"></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.compartir').forEach((caja) => {
+    const boton = caja.querySelector<HTMLButtonElement>('.copiar');
+    const aviso = caja.querySelector<HTMLElement>('.aviso');
+    boton?.addEventListener('click', async () => {
+      const url = caja.dataset.url ?? location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (aviso) aviso.textContent = 'Enlace copiado';
+      } catch {
+        if (aviso) aviso.textContent = 'No se pudo copiar';
+      }
+      setTimeout(() => { if (aviso) aviso.textContent = ''; }, 2500);
+    });
+  });
+</script>
+<style>
+  .compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; }
+  .compartir a, .copiar {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+    border: 1px solid var(--borde); border-radius: 999px; background: var(--tarjeta);
+    color: var(--texto); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .compartir a:hover, .copiar:hover { border-color: var(--acento); color: var(--acento); }
+</style>

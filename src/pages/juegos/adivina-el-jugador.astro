@@ -1,0 +1,18 @@
+---
+import JuegoPagina from '../../components/JuegoPagina.astro';
+import { jugadoresJuego, clubesConPlantilla } from '../../lib/juegos';
+const jugadores = jugadoresJuego();
+const clubes = Object.fromEntries(clubesConPlantilla().map((c) => [c.s, c.n]));
+---
+<JuegoPagina
+  titulo="Adivina el jugador"
+  descripcion="Adivina el jugador de LALIGA EA SPORTS 2026/27 a partir de su posición, nacionalidad, edad, dorsal, procedencia y club."
+  subtitulo={`${jugadores.length} jugadores de las plantillas de LALIGA EA SPORTS. Cada fallo destapa una pista.`}
+  script="adivina-el-jugador"
+  datos={{ jugadores, clubes }}
+  reglas={[
+    'Empiezas con su posición y nacionalidad; cada fallo añade edad, dorsal, procedencia y, al final, el club.',
+    'Vale el nombre completo o el apellido si solo lo tiene un jugador.',
+    'Solo están los jugadores con dorsal en las plantillas de los clubes de LALIGA EA SPORTS cargadas en la web.',
+  ]}
+/>

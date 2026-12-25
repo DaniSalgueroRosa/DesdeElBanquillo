@@ -1,0 +1,52 @@
+---
+// Quiz de un club: preguntas propias generadas con su ficha (src/lib/quizClub.ts). Una página por club con datos suficientes.
+import JuegoPagina from '../../../components/JuegoPagina.astro';
+import Escudo from '../../../components/Escudo.astro';
+import { clubesConQuiz, quizDeClub, PREGUNTAS_POR_PARTIDA, TOPE_CATEGORIA } from '../../../lib/quizClub';
+import { equipo, competicion } from '../../../lib/datos';
+import { elClub, delClub } from '../../../lib/derivados';
+
+export function getStaticPaths() {
+  return clubesConQuiz().map((q) => ({ params: { club: q.slug }, props: { slug: q.slug } }));
+}
+const { slug } = Astro.props;
+const q = quizDeClub(slug)!;
+const e = equipo(slug);
+const comp = competicion(e.competicion)!;
+const ORDEN = ['Historia', 'Estadio', 'El club', 'Palmarés', 'Goleadores', 'Plantilla', 'Equipación'];
+const cats = ORDEN.filter((c) => q.categorias[c]);
+const el = elClub(e.nombre), del = delClub(e.nombre);
+const total = Math.min(PREGUNTAS_POR_PARTIDA, q.preguntas.length);
+const otros = clubesConQuiz().filter((x) => x.slug !== slug && equipo(x.slug).competicion === e.competicion);
+---
+<JuegoPagina
+  titulo={`Quiz ${del}`}
+  descripcion={`Quiz ${del}: ${q.preguntas.length} preguntas sobre su historia, estadio, palmarés, goleadores y plantilla, sacadas de su ficha en Desde el banquillo.`}
+  subtitulo={`¿Cuánto sabes ${del}? ${q.preguntas.length} preguntas sobre ${cats.map((c) => c.toLowerCase()).join(', ')}.`}
+  script="quiz-club"
+  escudo={slug}
+  migas={[{ href: '/juegos/', t: 'Juegos de fútbol' }, { href: '/juegos/quiz/', t: 'Quiz' }]}
+  datos={{ club: { s: slug, n: e.nombre, el, del }, preguntas: q.preguntas, cats, ronda: PREGUNTAS_POR_PARTIDA, tope: TOPE_CATEGORIA }}
+  reglas={[
+    `Cada partida toma ${total} preguntas de las ${q.preguntas.length} disponibles, repartidas entre categorías: si repites, salen otras.`,
+    'Cada pregunta tiene cuatro respuestas y solo una es correcta. Puedes responder con las teclas 1 a 4.',
+    'Al responder verás de dónde sale el dato y, al terminar, un repaso de lo que hayas fallado.',
+  ]}
+>
+  <section aria-labelledby="t-que-hay">
+    <h2 id="t-que-hay" class="titulo-seccion">Qué hay en este quiz</h2>
+    <p>Las preguntas salen de la <a href={`/equipos/${slug}/`}>ficha {del}</a> en Desde el banquillo ({comp.nombre}); si la ficha no tiene un dato o sus fuentes discrepan, esa pregunta no existe.</p>
+    <ul class="jg-cats-info">{cats.map((c) => <li>{c}: {q.categorias[c]}</li>)}</ul>
+  </section>
+  {otros.length > 0 && (
+    <section id="otros" aria-labelledby="t-otros" style="margin-top:36px">
+      <h2 id="t-otros" class="titulo-seccion">Quiz de otros clubes de {comp.nombre}</h2>
+      <ul class="jg-clubes">
+        {otros.map((x) => (
+          <li><a class="jg-club-enlace" href={`/juegos/quiz/${x.slug}/`}><Escudo slug={x.slug} tam={32} /><span>{x.nombre}<small>{x.preguntas.length} preguntas</small></span></a></li>
+        ))}
+      </ul>
+      <p style="margin-top:16px"><a href="/juegos/quiz/">← Quiz general con los 42 clubes</a></p>
+    </section>
+  )}
+</JuegoPagina>

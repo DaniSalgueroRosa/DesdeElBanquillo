@@ -1,0 +1,17 @@
+---
+import JuegoPagina from '../../components/JuegoPagina.astro';
+import { clubesJuego } from '../../lib/juegos';
+const clubes = clubesJuego();
+---
+<JuegoPagina
+  titulo="Adivina el club"
+  descripcion="Adivina el club de LALIGA EA SPORTS o LALIGA HYPERMOTION a partir de pistas: competición, año de fundación, ciudad, apodos, estadio y entrenador."
+  subtitulo="Seis pistas, de la más difícil a la más fácil. ¿Con cuántas lo sacas?"
+  script="adivina-el-club"
+  datos={clubes}
+  reglas={[
+    'Empiezas con la pista más difícil. Cada fallo destapa otra más fácil.',
+    'Escribe el nombre del club (el cuadro te sugiere los que hay) y pulsa «Probar».',
+    'Hay un club del día, igual para todos, y clubes al azar sin límite.',
+  ]}
+/>

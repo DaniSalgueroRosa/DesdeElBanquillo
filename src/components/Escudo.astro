@@ -1,0 +1,11 @@
+---
+// Escudo oficial del club (public/escudos/<slug>.png, de laliga.com).
+import { equipo } from '../lib/datos';
+interface Props { slug: string; tam?: number; alt?: boolean }
+const { slug, tam = 40, alt = false } = Astro.props;
+const e = equipo(slug);
+---
+<img class="escudo" src={`/escudos/${e.slug}.png`} width={tam} height={tam} alt={alt ? `Escudo de ${e.nombre}` : ''} loading="lazy" decoding="async" />
+<style>
+  .escudo { flex: none; display: inline-block; object-fit: contain; }
+</style>

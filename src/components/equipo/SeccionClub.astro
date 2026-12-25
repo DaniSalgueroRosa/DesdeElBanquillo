@@ -1,0 +1,45 @@
+---
+import type { FichaClub } from '../../data/clubes/tipos';
+import { fotoValida, srcset, srcMedia, creditoDe, fechaLarga, numero } from '../../data/clubes/utils';
+import { equipo, competicion } from '../../lib/datos';
+interface Props { slug: string; ficha: FichaClub }
+const { slug, ficha } = Astro.props;
+const e = equipo(slug);
+const c = competicion(e.competicion)!;
+const fachada = fotoValida(ficha.fotoFachada);
+const cr = fachada ? creditoDe(fachada.base) : null;
+const est = ficha.estadio;
+const filas: [string, string | undefined, boolean?][] = [  // tercer valor: true = fila opcional (se omite si no hay dato)
+  ['Nombre oficial', ficha.nombreOficial],
+  ['Nombre corto', e.nombre],
+  ['Fundación', ficha.fundacion ? fechaLarga(ficha.fundacion) : undefined],
+  ['Ciudad', ficha.ciudad],
+  ['Estadio', est?.nombre],
+  ['Capacidad', est?.capacidad ? `${numero(est.capacidad)} espectadores` : undefined],
+  ['Inauguración del estadio', est?.inauguracion ? fechaLarga(est.inauguracion) : undefined, true],
+  ['Competición', c.nombre],
+  ['Presidente', ficha.presidente],
+  ['Director deportivo', ficha.directorDeportivo, true],
+  ['Entrenador', ficha.entrenador?.nombre],
+  ['Apodos', ficha.apodos?.join(', '), true],
+];
+---
+<section id="club" class="eq-sec" aria-labelledby="t-club">
+  <div class="eq-sec__cab"><div><h2 id="t-club">El club</h2><p class="eq-sec__sub">Información institucional de {e.nombre}.</p></div></div>
+  <div class="eq-club">
+    <div class="eq-card">
+      <dl class="eq-datos">
+        {filas.filter(([, v, opc]) => v || !opc).map(([t, v]) => <div><dt>{t}</dt><dd class={v ? undefined : 'eq-pend'}>{v ?? 'Pendiente de datos verificados'}</dd></div>)}
+        {ficha.colores && <div class="eq-ancho"><dt>Colores</dt><dd><span class="eq-muestra" aria-hidden="true"></span>{ficha.colores}</dd></div>}
+        {e.web && <div class="eq-ancho"><dt>Web oficial</dt><dd><a href={e.web} rel="noopener" target="_blank">{e.web.replace(/^https?:\/\/(www\.)?/, '')}<span class="sr"> (se abre en otra pestaña)</span></a></dd></div>}
+      </dl>
+      {ficha.notaClub && <p class="eq-nota-pie" style="margin-top:14px">{ficha.notaClub}</p>}
+    </div>
+    {fachada
+      ? <figure class="eq-foto" style="aspect-ratio: 4 / 3">
+          <img src={srcMedia(fachada)} srcset={srcset(fachada)} sizes="(max-width: 900px) 100vw, 480px" alt={fachada.alt} loading="lazy" decoding="async" />
+          <figcaption>{cr?.alt} · Foto: {cr?.autor} · <a href={cr?.licenciaUrl ?? cr?.pagina} rel="noopener" target="_blank">{cr?.licencia}</a></figcaption>
+        </figure>
+      : <div class="eq-vacio">Fotografía del club pendiente.</div>}
+  </div>
+</section>

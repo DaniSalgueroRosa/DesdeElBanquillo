@@ -1,0 +1,15 @@
+---
+// Escudo pulsable: lleva a la página del club (/equipos/<slug>/). Úsalo en cualquier sitio donde aparezca un escudo.
+import Escudo from './Escudo.astro';
+import { equipo } from '../lib/datos';
+interface Props { slug: string; tam?: number; nombre?: boolean; clase?: string }
+const { slug, tam = 40, nombre = false, clase } = Astro.props;
+const e = equipo(slug);
+---
+<a class:list={['escudo-enlace', clase]} href={`/equipos/${e.slug}/`} title={e.nombre} aria-label={nombre ? undefined : `Ir a la página de ${e.nombre}`}>
+  <Escudo slug={slug} tam={tam} />{nombre && <span>{e.nombre}</span>}
+</a>
+<style>
+  .escudo-enlace { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; min-width: 0; }
+  .escudo-enlace span { min-width: 0; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { EQUIPOS, COMPETICIONES, competicion } from '../lib/datos';
+const indice = [
+  ...COMPETICIONES.map((c) => ({ t: c.nombre, s: 'Competición', u: `../${c.slug}/` })),
+  { t: 'Movimientos de mercado: rumores, fichajes y noticias', s: 'Sección', u: '../mercado/' },
+  { t: 'Juegos de fútbol: quiz y minijuegos', s: 'Sección', u: '../juegos/' },
+  ...EQUIPOS.map((e) => ({ t: e.nombre, s: competicion(e.competicion)!.nombre, u: `../equipos/${e.slug}/` })),
+];
+---
+<Base titulo="Buscar" descripcion="Busca equipos y competiciones.">
+  <div class="contenedor pagina buscador">
+    <h1 class="titulo-pagina">Buscar</h1>
+    <form role="search" onsubmit="return false">
+      <label for="q">Equipo o competición</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: Sevilla" />
+    </form>
+    <p id="estado" class="meta" aria-live="polite"></p>
+    <ul id="resultados"></ul>
+    <script type="application/json" id="indice" set:html={JSON.stringify(indice)} />
+  </div>
+</Base>
+<script>
+  type Item = { t: string; s: string; u: string };
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const input = document.getElementById('q') as HTMLInputElement;
+  const lista = document.getElementById('resultados') as HTMLUListElement;
+  const estado = document.getElementById('estado') as HTMLParagraphElement;
+  const indice: Item[] = JSON.parse(document.getElementById('indice')?.textContent ?? '[]');
+  const local = location.protocol === 'file:';
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) input.value = q0;
+  function pintar() {
+    const q = norm(input.value.trim());
+    lista.replaceChildren();
+    if (q.length < 2) { estado.textContent = ''; return; }
+    const palabras = q.split(/\s+/);
+    const hits = indice.filter((i) => { const h = norm(`${i.t} ${i.s}`); return palabras.every((p) => h.includes(p)); });
+    estado.textContent = hits.length ? `${hits.length} resultado${hits.length > 1 ? 's' : ''}` : 'Sin resultados.';
+    for (const i of hits.slice(0, 30)) {
+      const li = document.createElement('li');
+      const et = document.createElement('span'); et.className = 'etiqueta'; et.textContent = i.s;
+      const a = document.createElement('a'); a.href = i.u + (local ? 'index.html' : ''); a.textContent = i.t;
+      li.append(et, a); lista.append(li);
+    }
+  }
+  input.addEventListener('input', pintar);
+  if (q0) pintar();
+</script>
+<style>
+  .buscador { max-width: 800px; }
+  form { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  label { font-size: 14px; color: var(--texto-2); }
+  input { min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid #334155; background: var(--tarjeta); color: var(--texto); font: inherit; font-size: 17px; }
+  #resultados { list-style: none; margin: 0; padding: 0; }
+  #resultados :global(li) { padding: 14px 0; border-top: 1px solid var(--borde); display: flex; flex-direction: column; gap: 4px; }
+  #resultados :global(a) { font-size: 19px; font-weight: 600; text-decoration: none; }
+</style>
