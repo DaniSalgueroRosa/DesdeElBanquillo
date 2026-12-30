@@ -1,6 +1,6 @@
 {
  "_nota": "Generado a partir de Wikipedia (es), licencia CC BY-SA 4.0. No editar a mano. Los partidos sin fecha y hora confirmadas no figuran.",
- "actualizado": "2026-12-29T10:55:27+01:00",
+ "actualizado": "2026-12-30T10:46:00+01:00",
  "fuente": {
   "nombre": "Wikipedia (es)",
   "licencia": "CC BY-SA 4.0",
@@ -10,8 +10,8 @@
     "competicion": "laliga",
     "titulo": "Primera División de España 2026-27",
     "url": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2026-27",
-    "revision": 176939732,
-    "ts": "2026-12-28T20:29:50Z"
+    "revision": 176954978,
+    "ts": "2026-12-29T21:59:38Z"
    },
    {
     "competicion": "hypermotion",
@@ -4974,6 +4974,126 @@
    "estadio": "Ramón Sánchez-Pizjuán",
    "local": "sevilla",
    "visitante": "celta",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-levante-espanyol",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-15T21:00:00+01:00",
+   "estadio": "Ciutat de València",
+   "local": "levante",
+   "visitante": "espanyol",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-villarreal-alaves",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-16T14:00:00+01:00",
+   "estadio": "La Cerámica",
+   "local": "villarreal",
+   "visitante": "alaves",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-atletico-real-sociedad",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-16T16:15:00+01:00",
+   "estadio": "Riyadh Air Metropolitano",
+   "local": "atletico",
+   "visitante": "real-sociedad",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-betis-deportivo",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-16T18:30:00+01:00",
+   "estadio": "La Cartuja",
+   "local": "betis",
+   "visitante": "deportivo",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-malaga-real-madrid",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-16T21:00:00+01:00",
+   "estadio": "La Rosaleda",
+   "local": "malaga",
+   "visitante": "real-madrid",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-getafe-athletic",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-17T14:00:00+01:00",
+   "estadio": "Coliseum",
+   "local": "getafe",
+   "visitante": "athletic",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-barcelona-elche",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-17T16:15:00+01:00",
+   "estadio": "Spotify Camp Nou",
+   "local": "barcelona",
+   "visitante": "elche",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-rayo-sevilla",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-17T18:30:00+01:00",
+   "estadio": "Estadio de Vallecas",
+   "local": "rayo",
+   "visitante": "sevilla",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-celta-valencia",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-17T21:00:00+01:00",
+   "estadio": "Abanca-Balaídos",
+   "local": "celta",
+   "visitante": "valencia",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "laliga-j20-racing-osasuna",
+   "competicion": "laliga",
+   "jornada": "Jornada 20",
+   "fecha": "2027-01-18T21:00:00+01:00",
+   "estadio": "El Sardinero",
+   "local": "racing",
+   "visitante": "osasuna",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
