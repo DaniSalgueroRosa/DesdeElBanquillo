@@ -1,6 +1,6 @@
 {
  "_nota": "Generado a partir de Wikipedia (es), licencia CC BY-SA 4.0. No editar a mano. Los partidos sin fecha y hora confirmadas no figuran.",
- "actualizado": "2026-12-30T10:46:00+01:00",
+ "actualizado": "2026-12-31T10:46:48+01:00",
  "fuente": {
   "nombre": "Wikipedia (es)",
   "licencia": "CC BY-SA 4.0",
@@ -10,15 +10,15 @@
     "competicion": "laliga",
     "titulo": "Primera División de España 2026-27",
     "url": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Espa%C3%B1a_2026-27",
-    "revision": 176954978,
-    "ts": "2026-12-29T21:59:38Z"
+    "revision": 176967968,
+    "ts": "2026-12-30T22:07:01Z"
    },
    {
     "competicion": "hypermotion",
     "titulo": "Segunda División de España 2026-27",
     "url": "https://es.wikipedia.org/wiki/Segunda_Divisi%C3%B3n_de_Espa%C3%B1a_2026-27",
-    "revision": 176924552,
-    "ts": "2026-12-27T19:38:27Z"
+    "revision": 176969870,
+    "ts": "2026-12-31T01:03:42Z"
    }
   ]
  },
@@ -4859,6 +4859,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-sabadell-valladolid",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-08T20:30:00+01:00",
+   "estadio": "Nova Creu Alta",
+   "local": "sabadell",
+   "visitante": "valladolid",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-elche-getafe",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4883,6 +4895,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-celta-fortuna-granada",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-09T14:30:00+01:00",
+   "estadio": "Abanca-Balaídos",
+   "local": "celta-fortuna",
+   "visitante": "granada",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-deportivo-rayo",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4890,6 +4914,18 @@
    "estadio": "Abanca-Riazor",
    "local": "deportivo",
    "visitante": "rayo",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j21-albacete-andorra",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-09T16:15:00+01:00",
+   "estadio": "Carlos Belmonte",
+   "local": "albacete",
+   "visitante": "andorra",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -4907,6 +4943,30 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-almeria-las-palmas",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-09T18:30:00+01:00",
+   "estadio": "UD Almería Stadium",
+   "local": "almeria",
+   "visitante": "las-palmas",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j21-mallorca-oviedo",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-09T18:30:00+01:00",
+   "estadio": "Mallorca Son Moix",
+   "local": "mallorca",
+   "visitante": "oviedo",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-real-madrid-levante",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4914,6 +4974,18 @@
    "estadio": "Santiago Bernabéu",
    "local": "real-madrid",
    "visitante": "levante",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j21-ceuta-girona",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-09T21:00:00+01:00",
+   "estadio": "Alfonso Murube",
+   "local": "ceuta",
+   "visitante": "girona",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -4931,6 +5003,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-tenerife-burgos",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-10T14:00:00+01:00",
+   "estadio": "Heliodoro Rodríguez López",
+   "local": "tenerife",
+   "visitante": "burgos",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-espanyol-betis",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4938,6 +5022,18 @@
    "estadio": "RCDE Stadium",
    "local": "espanyol",
    "visitante": "betis",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j21-leganes-eibar",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-10T16:15:00+01:00",
+   "estadio": "Ontime Butarque",
+   "local": "leganes",
+   "visitante": "eibar",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -4955,6 +5051,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-sporting-cordoba",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-10T18:30:00+01:00",
+   "estadio": "El Molinón",
+   "local": "sporting",
+   "visitante": "cordoba",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-osasuna-barcelona",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4967,6 +5075,30 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j21-castellon-cadiz",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-10T21:00:00+01:00",
+   "estadio": "Skyfi Castalia",
+   "local": "castellon",
+   "visitante": "cadiz",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j21-real-sociedad-b-eldense",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 21",
+   "fecha": "2027-01-11T20:30:00+01:00",
+   "estadio": "Zubieta",
+   "local": "real-sociedad-b",
+   "visitante": "eldense",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j19-sevilla-celta",
    "competicion": "laliga",
    "jornada": "Jornada 19",
@@ -4974,6 +5106,18 @@
    "estadio": "Ramón Sánchez-Pizjuán",
    "local": "sevilla",
    "visitante": "celta",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-cadiz-mallorca",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-15T20:30:00+01:00",
+   "estadio": "Nuevo Mirandilla",
+   "local": "cadiz",
+   "visitante": "mallorca",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -5003,6 +5147,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j22-valladolid-ceuta",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-16T14:00:00+01:00",
+   "estadio": "José Zorrilla",
+   "local": "valladolid",
+   "visitante": "ceuta",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j20-atletico-real-sociedad",
    "competicion": "laliga",
    "jornada": "Jornada 20",
@@ -5010,6 +5166,18 @@
    "estadio": "Riyadh Air Metropolitano",
    "local": "atletico",
    "visitante": "real-sociedad",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-cordoba-sabadell",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-16T16:15:00+01:00",
+   "estadio": "Nuevo Arcángel",
+   "local": "cordoba",
+   "visitante": "sabadell",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -5027,6 +5195,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j22-las-palmas-girona",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-16T18:30:00+01:00",
+   "estadio": "Gran Canaria",
+   "local": "las-palmas",
+   "visitante": "girona",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j20-malaga-real-madrid",
    "competicion": "laliga",
    "jornada": "Jornada 20",
@@ -5034,6 +5214,18 @@
    "estadio": "La Rosaleda",
    "local": "malaga",
    "visitante": "real-madrid",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-eldense-albacete",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-16T21:00:00+01:00",
+   "estadio": "Nuevo Pepico Amat",
+   "local": "eldense",
+   "visitante": "albacete",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -5051,6 +5243,18 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j22-burgos-sporting",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-17T14:00:00+01:00",
+   "estadio": "El Plantío",
+   "local": "burgos",
+   "visitante": "sporting",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j20-barcelona-elche",
    "competicion": "laliga",
    "jornada": "Jornada 20",
@@ -5058,6 +5262,18 @@
    "estadio": "Spotify Camp Nou",
    "local": "barcelona",
    "visitante": "elche",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-granada-real-sociedad-b",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-17T16:15:00+01:00",
+   "estadio": "Nuevo Los Cármenes",
+   "local": "granada",
+   "visitante": "real-sociedad-b",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
@@ -5075,6 +5291,30 @@
    "estado": "programado"
   },
   {
+   "id": "hypermotion-j22-andorra-tenerife",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-17T18:30:00+01:00",
+   "estadio": "Nou Estadi d'Encamp",
+   "local": "andorra",
+   "visitante": "tenerife",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-castellon-leganes",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-17T18:30:00+01:00",
+   "estadio": "Skyfi Castalia",
+   "local": "castellon",
+   "visitante": "leganes",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
    "id": "laliga-j20-celta-valencia",
    "competicion": "laliga",
    "jornada": "Jornada 20",
@@ -5082,6 +5322,30 @@
    "estadio": "Abanca-Balaídos",
    "local": "celta",
    "visitante": "valencia",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-oviedo-almeria",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-17T21:00:00+01:00",
+   "estadio": "Carlos Tartiere",
+   "local": "oviedo",
+   "visitante": "almeria",
+   "golesLocal": null,
+   "golesVisitante": null,
+   "estado": "programado"
+  },
+  {
+   "id": "hypermotion-j22-eibar-celta-fortuna",
+   "competicion": "hypermotion",
+   "jornada": "Jornada 22",
+   "fecha": "2027-01-18T20:30:00+01:00",
+   "estadio": "Ipurúa",
+   "local": "eibar",
+   "visitante": "celta-fortuna",
    "golesLocal": null,
    "golesVisitante": null,
    "estado": "programado"
